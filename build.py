@@ -139,6 +139,11 @@ def main():
             else:
                 (fix / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(src, fix / name)
+        # No firmware code in the export: only the argument name of nat::MSG_ARG_MIN, as msgArgMin() of
+        # test/fake.cjs reads it in the firmware repository.
+        h = (HA.parent / 'modules' / 'core' / 'fw' / 'msgval.h').read_text()
+        arg = re.search(r'MSG_ARG_MIN\[\]\s*=\s*"(\w+)"', h).group(1)
+        (fix / 'msgval.json').write_text(json.dumps({'MSG_ARG_MIN': arg}, allow_nan=False) + '\n')
         (to / 'i18n.json').write_text(dump(out))
         print(f'exported to {to}')
 

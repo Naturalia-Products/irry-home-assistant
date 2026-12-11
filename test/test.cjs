@@ -13,7 +13,7 @@ global.customElements = {
 };
 global.window = {};
 const path = require('path');
-const { fakeHass, fakeMulti, fixture, FW } = require('./fake.cjs');
+const { fakeHass, fakeMulti, fixture, msgArgMin, FW } = require('./fake.cjs');
 const lib = require(path.join(__dirname, '..', 'dist', 'irry-the-seven.js'));
 /**
  * The device UI's English texts (src/ui/i18n/<part>/en.json and modules/<m>/ui/i18n/<part>/en.json, the one copy), merged;
@@ -307,9 +307,7 @@ function refs(o, out = []) {
     const MT = require(fixture('msg_table.json')).msgs;
     // The return of a condition adds how long it lasted (modules/notify/fw/notify.h ntf_set), in no catalog row:
     // the argument is named by nat::MSG_ARG_MIN (modules/core/fw/msgval.h).
-    const RET = require('fs')
-      .readFileSync(fixture('msgval.h'), 'utf8')
-      .match(/MSG_ARG_MIN\[\]\s*=\s*"(\w+)"/)[1];
+    const RET = msgArgMin();
     const ev = (code, okRet, args = {}) => {
       if (!MT[code]) throw new Error(`no code ${code} in src/msg_table.json`);
       const names = MT[code].args.concat(okRet && !MT[code].args.includes(RET) ? [RET] : []);

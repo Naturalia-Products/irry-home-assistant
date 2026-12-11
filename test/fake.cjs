@@ -13,7 +13,6 @@ const FIXTURES = /*FIXTURES*/ {
   "ctl_cases.json": "tests/fixtures/ctl_cases.json",
   "entities.json": "tests/fixtures/entities.json",
   "msg_table.json": "src/msg_table.json",
-  "msgval.h": "modules/core/fw/msgval.h",
   "ov_cases.json": "tests/fixtures/ov_cases.json",
   "runs_cases.json": "tests/fixtures/runs_cases.json",
   "status": "tests/fixtures/status",
@@ -32,6 +31,16 @@ function fixture(name) {
     rest = name.slice(top.length);
   if (!(top in FIXTURES)) throw new Error(`fixture ${name} is not in FIXTURES (test/fake.cjs)`);
   return FW ? path.join(FW, FIXTURES[top] + rest) : path.join(__dirname, 'fixtures', name);
+}
+/**
+ * The argument name the firmware adds to the return of a condition (nat::MSG_ARG_MIN, modules/core/fw/msgval.h): read
+ * from that header in the firmware repository; the exported repository carries no firmware code, only
+ * test/fixtures/msgval.json, which build.py --export writes from the same header.
+ */
+function msgArgMin() {
+  if (!FW) return JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'msgval.json'), 'utf8')).MSG_ARG_MIN;
+  const h = fs.readFileSync(path.join(FW, 'modules', 'core', 'fw', 'msgval.h'), 'utf8');
+  return h.match(/MSG_ARG_MIN\[\]\s*=\s*"(\w+)"/)[1];
 }
 const ENT = JSON.parse(fs.readFileSync(fixture('entities.json'), 'utf8')).domains;
 const slug = (s) =>
@@ -238,4 +247,4 @@ function fakeMulti(list, common = {}) {
   }
   return h;
 }
-module.exports = { fakeHass, fakeMulti, fixture, FW };
+module.exports = { fakeHass, fakeMulti, fixture, msgArgMin, FW };
