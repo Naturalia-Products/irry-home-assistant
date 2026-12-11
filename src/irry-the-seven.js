@@ -13,7 +13,7 @@
 // Units: the device "Units" select (Auto = from the time zone), as in the device UI; HA sensor values
 // are converted from whatever unit HA shows them in. Graphs keep the HA unit.
 
-const IRRY_VERSION = '0.8.3';
+const IRRY_VERSION = '0.8.4';
 const I18N = /*I18N*/ {}; /*END*/
 
 // Minutes of the civil day (24 h of 60 min, a definition: the firmware's IT7 timeval.h MIN_PER_DAY): slot times and

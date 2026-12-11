@@ -1,6 +1,7 @@
 # Irry Products for Home Assistant
 
-A ready-made dashboard for the Irry The Seven irrigation controller, plus two cards:
+A ready-made dashboard for Irry products (the Irry The Seven irrigation controller and the Irry Weather station),
+plus two cards:
 
 - **Status**: what is happening now (watering, rain skip, wind pause, time, weather data, firmware), the zones with
   their manual switch and expected end time, the values behind the decisions (rain, wind, irrigation factor), events
@@ -25,7 +26,8 @@ the browser.
 By hand: copy `dist/irry-the-seven.js` to `/config/www/`, then in *Settings → Dashboards → ⋮ → Resources* add
 `/local/irry-the-seven.js` as a *JavaScript module*.
 
-Requires Home Assistant 2026.10 or later, Irry The Seven firmware 3.0.0 or later and the device added through the ESPHome integration.
+Requires Home Assistant 2026.10 or later, an Irry device (Irry The Seven with firmware 3.0.0 or later, or Irry Weather)
+and the device added through the ESPHome integration.
 
 ## Use
 
