@@ -29,7 +29,10 @@ Requires Home Assistant 2026.10 or later, Irry The Seven firmware 3.0.0 or later
 
 ## Use
 
-Create a new dashboard (*Settings → Dashboards → Add dashboard → New dashboard from scratch*), open it,
+Create a new dashboard: *Settings → Dashboards → Add dashboard*, then **Irry Products** under *Community dashboards*
+(title and icon are proposed, you can change them; after installing, reload the page first). The title of an
+existing dashboard is changed in *Settings → Dashboards*, on its row. Or by hand: create a
+new dashboard (*Settings → Dashboards → Add dashboard → New dashboard from scratch*), open it,
 *⋮ → Edit dashboard → ⋮ → Raw configuration editor*, replace everything with:
 
 ```yaml

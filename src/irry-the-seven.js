@@ -13,7 +13,7 @@
 // Units: the device "Units" select (Auto = from the time zone), as in the device UI; HA sensor values
 // are converted from whatever unit HA shows them in. Graphs keep the HA unit.
 
-const IRRY_VERSION = '0.8.2';
+const IRRY_VERSION = '0.8.3';
 const I18N = /*I18N*/ {}; /*END*/
 
 // Minutes of the civil day (24 h of 60 min, a definition: the firmware's IT7 timeval.h MIN_PER_DAY): slot times and
@@ -1904,6 +1904,8 @@ async function boardViews(m, t, config, hass) {
   views.push({ title: t('cfg'), path: 'settings', icon: 'mdi:cog', ...settingsView(m, t) });
   return views;
 }
+// Name of the dashboard as a whole: it serves every Irry product (Irry The Seven, Irry Weather).
+const PRODUCT = 'Irry Products';
 const devName = (d) => d.name_by_user || d.name || 'Irry';
 // Irry devices in a stable order (name, then id), not the registry order.
 const boards = (hass) =>
@@ -1968,6 +1970,11 @@ function boardCard(m, t, base, views) {
   ]);
 }
 class IrryDashboardStrategy extends HTMLElement {
+  // Title and icon proposed by Home Assistant's Add dashboard dialog (the user can change both there); the title
+  // a dashboard keeps is the one saved when it is created, not the one generate() returns.
+  static getCreateSuggestions() {
+    return { title: PRODUCT, icon: 'mdi:sprinkler-variant' };
+  }
   // One device (or device: set): its views as tabs. Two or more: an overview first, each device's views as subviews
   // under its own path prefix, Back to the overview.
   static async generate(config, hass) {
@@ -4459,6 +4466,16 @@ def('irry-cal-card', IrryCalCard);
 def('irry-notes-card', IrryNotesCard);
 def('irry-events-card', IrryEventsCard);
 def('irry-tabs-card', IrryTabsCard);
+// Offered under Community dashboards in Home Assistant's Add dashboard dialog.
+window.customStrategies = window.customStrategies || [];
+if (!window.customStrategies.some((s) => s.type === 'irry-the-seven'))
+  window.customStrategies.push({
+    type: 'irry-the-seven',
+    strategyType: 'dashboard',
+    name: PRODUCT,
+    description: 'Irrigation and weather dashboard for Irry devices, generated from what each device publishes',
+    documentationURL: 'https://github.com/Naturalia-Products/irry-home-assistant',
+  });
 window.customCards = window.customCards || [];
 window.customCards.push(
   {
@@ -4513,7 +4530,7 @@ window.customCards.push(
     description: 'Sections of an Irry view behind tabs (used by the dashboard)',
   },
 );
-console.info(`%c IRRY THE SEVEN %c ${IRRY_VERSION} `, 'background:#2e7d32;color:#fff', '');
+console.info(`%c IRRY PRODUCTS %c ${IRRY_VERSION} `, 'background:#2e7d32;color:#fff', '');
 if (typeof module !== 'undefined') {
   module.exports = {
     irryModel,

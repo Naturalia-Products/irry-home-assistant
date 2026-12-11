@@ -3094,6 +3094,13 @@ function refs(o, out = []) {
     // Several Irry devices: an overview, each device's views as subviews under its own path, nothing shared.
     const DS = reg['ll-strategy-dashboard-irry-the-seven'],
       SR = lib.shouldRegenerate;
+    // Add dashboard dialog: offered under Community dashboards, title and icon proposed.
+    const cs = global.window.customStrategies || [];
+    ok(
+      cs.filter((s) => s.type === 'irry-the-seven' && s.strategyType === 'dashboard' && s.name === 'Irry Products')
+        .length === 1 && DS.getCreateSuggestions().title === 'Irry Products',
+      'Add dashboard: Irry Products offered and proposed',
+    );
     const A = {
       dev: 'devA',
       devName: 'Orto',
