@@ -13,13 +13,31 @@ global.customElements = {
 };
 global.window = {};
 const path = require('path');
-const { fakeHass, fakeMulti } = require('./fake.cjs');
+const { fakeHass, fakeMulti, fixture, FW } = require('./fake.cjs');
 const lib = require(path.join(__dirname, '..', 'dist', 'irry-the-seven.js'));
-// Shared firmware fixtures: tests/host in the firmware tree, test/fixtures in the exported repository.
-// Shared firmware fixtures: test/fixtures in the exported repository, else tests/fixtures of the firmware one.
-const FIX = require('fs').existsSync(path.join(__dirname, 'fixtures'))
-  ? path.join(__dirname, 'fixtures')
-  : path.join(__dirname, '..', '..', 'tests', 'fixtures');
+/**
+ * The device UI's English texts (src/ui/i18n/<part>/en.json and modules/<m>/ui/i18n/<part>/en.json, the one copy), merged;
+ * {} in the exported repository, which has only the built texts (FW null): nothing outside its tree is read.
+ */
+function devEn() {
+  if (!FW) return {};
+  const fs = require('fs'),
+    en = (d) =>
+      fs.existsSync(d)
+        ? fs
+            .readdirSync(d)
+            .map((p) => path.join(d, p, 'en.json'))
+            .filter((f) => fs.existsSync(f))
+        : [];
+  const mods = path.join(FW, 'modules'),
+    out = {};
+  for (const f of [
+    ...en(path.join(FW, 'src', 'ui', 'i18n')),
+    ...fs.readdirSync(mods).flatMap((m) => en(path.join(mods, m, 'ui', 'i18n'))),
+  ])
+    Object.assign(out, JSON.parse(fs.readFileSync(f, 'utf8')));
+  return out;
+}
 let fail = 0,
   n = 0;
 const ok = (c, msg) => {
@@ -30,6 +48,21 @@ const ok = (c, msg) => {
   }
   return c;
 };
+// M-456: the exported repository runs these tests with nothing outside its tree. A firmware file is read only
+// through fixture() (listed in FIXTURES, copied by build.py --export) or under FW (null there); the one path that
+// climbs out of test/ is FW's own definition in fake.cjs.
+{
+  const fs = require('fs'),
+    up = /['"]\.\.['"]\s*,\s*['"]\.\.['"]/;
+  const hits = ['test.cjs', 'fake.cjs'].flatMap((f) =>
+    fs
+      .readFileSync(path.join(__dirname, f), 'utf8')
+      .split('\n')
+      .filter((l) => up.test(l) && !/^const FW = /.test(l))
+      .map((l) => `${f}: ${l.trim()}`),
+  );
+  ok(!hits.length, `paths outside the exported tree: ${hits.join(' | ')}`);
+}
 
 // Every entity / entity_id value in the generated config must exist in hass.
 function refs(o, out = []) {
@@ -210,6 +243,31 @@ function refs(o, out = []) {
   ok(t('fwn_av', { ver: '3.0.1' }).includes('3.0.1'), 'placeholders');
   for (const l of Object.keys(lib.I18N))
     ok(Object.keys(lib.I18N[l]).length === Object.keys(lib.I18N.en).length, `${l} complete`);
+  // Firmware Update Status in error (M-251): the code in the device's words mw_err_<code>, the texts the update card
+  // and the log show, under the one prefix fw_err; the HTTP status is dropped as there; a code with no text as it came.
+  for (const [st, code] of [
+    ['error: img', 'img'],
+    ['error: sig', 'sig'],
+    ['error: dl', 'dl'],
+    ['error: md5', 'md5'],
+    ['error: plat', 'plat'],
+    ['error: confirm', 'confirm'],
+    ['error: http 503', 'http'],
+  ])
+    for (const [l, tt] of [['en', te], ['it', t]]) {
+      const got = lib.fwText(tt, st);
+      ok(
+        lib.I18N.en['mw_err_' + code] != null && got === tt('fw_err', { err: tt('mw_err_' + code) }),
+        `fwText ${l} ${st}: ${got}`,
+      );
+    }
+  ok(lib.fwText(te, 'error: zz9') === te('fw_err', { err: 'zz9' }), `fwText unknown: ${lib.fwText(te, 'error: zz9')}`);
+  // A refusal of Firmware Install kept as the error code (fw_window): its Blocked Controls text alone, no fw_err.
+  ok(
+    lib.fwText(te, 'error: fw_window') === lib.ctlWhy(te, 'fwinst', 'fw_window') &&
+      lib.fwText(te, 'error: fw_window') !== 'fw_window',
+    `fwText refusal: ${lib.fwText(te, 'error: fw_window')}`,
+  );
   // Firmware error text.
   const e = lib.errText(m, t, 'it', new Error('limit mon 2026-11-02 06:00-06:10 1,2,3,4'));
   ok(
@@ -242,7 +300,36 @@ function refs(o, out = []) {
       f('fw', 'Firmware Update Status').includes('3.0.1'),
     'states translated',
   );
-  ok(f('event', 'Last Event') === t('applied', { slot: 1, count: 3 }), 'last event');
+  ok(f('event', 'Last Event') === t('msg_irr_rapid_ok', { s: '1', n: '3' }), 'last event');
+  // Last Event in the catalogue format (src/msg_table.json, the one list of codes and argument names): ev()
+  // refuses a code or an argument the firmware does not have, so a case never tests a line no firmware writes.
+  {
+    const MT = require(fixture('msg_table.json')).msgs;
+    // The return of a condition adds how long it lasted (modules/notify/fw/notify.h ntf_set), in no catalog row:
+    // the argument is named by nat::MSG_ARG_MIN (modules/core/fw/msgval.h).
+    const RET = require('fs')
+      .readFileSync(fixture('msgval.h'), 'utf8')
+      .match(/MSG_ARG_MIN\[\]\s*=\s*"(\w+)"/)[1];
+    const ev = (code, okRet, args = {}) => {
+      if (!MT[code]) throw new Error(`no code ${code} in src/msg_table.json`);
+      const names = MT[code].args.concat(okRet && !MT[code].args.includes(RET) ? [RET] : []);
+      const bad = Object.keys(args).filter((k) => !names.includes(k));
+      if (bad.length) throw new Error(`${code}: no argument ${bad} in src/msg_table.json`);
+      return [code, okRet ? 'ok' : '', ...names.filter((k) => k in args).map((k) => `${k}=${args[k]}`)]
+        .filter(Boolean)
+        .join(' ');
+    };
+    const E = (s) => lib.eventText(ms, t, 'it', s);
+    ok(E(ev('net.lost', true, { min: 12 })) === t('msg_net_lost_ok', { min: '12' }), `return: ${E(ev('net.lost', true, { min: 12 }))}`);
+    ok(E(ev('net.lost')) === t('msg_net_lost'), 'condition opened');
+    const zo = E(ev('irr.zone_open', false, { z: 2, src: 'ha' }));
+    ok(zo.includes(t('mw_src_ha')) && !zo.includes('src='), `word argument: ${zo}`);
+    const rr = E(ev('irr.rapid_refused', false, { s: 1, why: 'limit' }));
+    ok(!rr.includes('why=') && !rr.includes('{why}'), `error code worded: ${rr}`);
+    ok(E('zzz.not_a_code z=1') === 'zzz.not_a_code z=1', 'unknown code shown as it came');
+    // The short codes of a firmware before the catalogue stay worded (fallback, 48 h of history).
+    ok(E('Rapid S1: 3 zones') === t('applied', { slot: 1, count: 3 }), 'old format still worded');
+  }
   ok(
     f('dir', 'Weather Wind Direction').startsWith(t('x_wd_ssw')),
     f('dir', 'Weather Wind Direction'),
@@ -260,6 +347,12 @@ function refs(o, out = []) {
   ok(
     lib.eventText(ms, t, 'it', 'Set slot Z1 S2 refused: limit').includes('Prato'),
     'set slot refused',
+  );
+  // Zone events as the firmware writes them (D4): codes, worded by the strategy with the zone names.
+  ok(
+    lib.eventText(ms, t, 'it', 'Run Z1: 10 min').includes('Prato') &&
+      lib.eventText(ms, t, 'it', 'Run Z1 end').includes('Prato'),
+    `zone events: ${lib.eventText(ms, t, 'it', 'Run Z1: 10 min')} | ${lib.eventText(ms, t, 'it', 'Run Z1 end')}`,
   );
   {
     const u = S('Units').entity_id;
@@ -297,8 +390,10 @@ function refs(o, out = []) {
       .join(' ');
   ok((td.dn + 3) % 7 === 0, 'Monday');
   // Adapted minutes as it7::met_dur: at least 1 min, unchanged without a factor or with no duration (D-27).
-  [[5, 5, 1], [10, 50, 5], [7, 50, 4], [3, 15, 1], [20, 150, 30], [0, 50, 0], [12, null, 12], [1, 0, 1]].forEach(
-    ([d, f, w]) => ok(lib.adaptMin(d, f) === w, `adaptMin(${d}, ${f}) = ${lib.adaptMin(d, f)}, want ${w}`),
+  // Cases shared with the firmware (C4): tests/fixtures/adaptmin.json.
+  JSON.parse(require('fs').readFileSync(fixture('adaptmin.json'), 'utf8')).cases.forEach(
+    ({ in: [d, f], out: w }) =>
+      ok(lib.adaptMin(d, f) === w, `adaptMin(${d}, ${f}) = ${lib.adaptMin(d, f)}, want ${w}`),
   );
   let D = lib.dayModel(Z, 0, td, null, null);
   ok(L(D) === '1:06:00-06:10 2:06:10-06:25 3:23:50-00:00', `day 0: ${L(D)}`);
@@ -402,14 +497,14 @@ function refs(o, out = []) {
   const He = { [k0.dn]: [[k0.m, 600, 1, 1, 1, 0]] };
   He[k9.dn] = [...(He[k9.dn] || []), [k9.m, 0, 4, 1, 9, 0]];
   const ev = [
-    { s: 'Zone 1 avviata per 10 min', at: at(120) },
-    { s: 'Zone 1 terminata', at: at(110) },
+    { s: 'Run Z1: 10 min', at: at(120) },
+    { s: 'Run Z1 end', at: at(110) },
     { s: 'Set slot Z1 S1', at: at(100) },
     { s: 'Set slot Z2 S1', at: at(99) },
     { s: 'Set slot Z3 S2', at: at(98) },
-    { s: 'Zone 2 terminata', at: at(60) },
+    { s: 'Run Z2 end', at: at(60) },
     { s: 'Set slot Z2 S2 refused: limit', at: at(50) },
-    { s: 'Zone 3 avviata per 5 min', at: at(2) },
+    { s: 'Run Z3: 5 min', at: at(2) },
   ];
   lib.setSkips(22272); // /irr/hist k (it7::HO_SKIPS), normally set by the get hist reply
   const EV = lib.evModel(me, t, 'it', he, ev, He).map((x) => `${x.tm} ${x.txt}`);
@@ -468,6 +563,8 @@ function refs(o, out = []) {
       foo: '1',
     },
     '1013,2 hPa',
+    undefined,
+    { dp: 10.2, tf: 17.6, wc: null, lux: 31791 },
   );
   const gh = G.map((x) => x.head),
     gr = Object.fromEntries(G.filter((x) => x.head !== t('es_g_bat')).flatMap((x) => x.rows));
@@ -482,7 +579,9 @@ function refs(o, out = []) {
     gr[t('m_psl')] === '1013,2 hPa' &&
       gr[`${t('es_sm')} CH2`] === '41 %' &&
       gr.foo === '1' &&
-      !gr.PASSKEY,
+      !gr.PASSKEY &&
+      gr[`${t('es_dp')} · ${t('es_calc')}`] === '10,2 °C' &&
+      !gr[`${t('es_wc')} · ${t('es_calc')}`],
     `eco rows ${JSON.stringify(gr)}`,
   );
   ok(
@@ -943,8 +1042,8 @@ function refs(o, out = []) {
         [
           { s: 'Set slot Z1 S1', at: at2(30) },
           { s: 'Set slot Z2 S1', at: at2(20) },
-          { s: 'Zone 2 avviata per 5 min', at: at2(10) },
-          { s: 'Zone 2 terminata', at: at2(5) },
+          { s: 'Run Z2: 5 min', at: at2(10) },
+          { s: 'Run Z2 end', at: at2(5) },
         ],
         {},
       )
@@ -1219,7 +1318,7 @@ function refs(o, out = []) {
       rd = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {});
     const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'irry-the-seven.js'), 'utf8');
     const dict = {
-      ...rd(path.join(__dirname, '..', '..', 'src', 'ui', 'i18n', 'en.json')),
+      ...devEn(),
       ...(rd(path.join(__dirname, '..', 'i18n.json')).en || {}),
     };
     const NOT_TEXT = ['n', 'mac', 'in', 'on', 'off', 'restart'];
@@ -1741,6 +1840,45 @@ function refs(o, out = []) {
         .startsWith(t('e_generic', { err: '' }).trim().slice(0, 4)),
       'errText: a word ending in limit is not the code',
     );
+    // M-253: every refusal code an HA action answers (rapid, set_slot: rapidcore.h; zone: zone_ha) is worded with the
+    // device page's own text e_<code> (emsg, src/ui/js/11_http.js), never as the generic error around the bare code.
+    // Inside the firmware repository the expected text is read from the device UI's English sources (the one copy);
+    // the exported repository has only the built texts.
+    {
+      const dev = devEn();
+      const te = lib.tr('en'),
+        pre = 'Failed to execute the action call it7ws_8dee48_rapid on Irry The Seven 8dee48: ';
+      // Codes of rapid_plan / set_slot_item / slot_plan and rapid_offs outside the old four (limit, open_limit,
+      // ota_pv, zone): the device's English text, byte for byte, with and without the HA prefix.
+      for (const code of ['no_day', 'no_clock', 'no_zone', 'par_mid', 'off', 'start', 'dur', 'slot_item'])
+        ok(
+          (!Object.keys(dev).length || te(`e_${code}`) === dev[`e_${code}`]) &&
+            lib.errText(cx(hz).m, te, 'en', new Error(pre + code)) === te(`e_${code}`) &&
+            lib.errText(cx(hz).m, te, 'en', code) === te(`e_${code}`),
+          `errText ${code}: ${lib.errText(cx(hz).m, te, 'en', new Error(pre + code))}`,
+        );
+      // Every code the device page words: the card words it the same, in every language it has.
+      const codes = Object.keys(Object.keys(dev).length ? dev : lib.I18N.en)
+        .filter((k) => k.startsWith('e_') && k !== 'e_generic')
+        .map((k) => k.slice(2));
+      const bad = [];
+      for (const l of Object.keys(lib.I18N)) {
+        const tl = lib.tr(l);
+        for (const code of codes)
+          if (
+            !(`e_${code}` in lib.I18N.en) ||
+            lib.errText(cx(hz).m, tl, l, new Error(pre + code)) !== tl(`e_${code}`)
+          )
+            bad.push(`${l}:${code}`);
+      }
+      ok(!bad.length, `errText: device codes worded as on the device (${codes.length}): ${bad.join(' ')}`);
+      // A code the device does not word stays the generic error around it, as emsg does.
+      ok(
+        lib.errText(cx(hz).m, te, 'en', new Error(pre + 'zz_not_a_code')) ===
+          te('e_generic', { err: pre + 'zz_not_a_code' }),
+        'errText: unknown code generic',
+      );
+    }
     // Weather data in use: "{n} days · estimated: wind, solar radiation", info, as the device Weather tab.
     let hw = put(
       put(put(fakeHass(), 'Weather Data', 'fallback'), 'Weather Fallback', 'wind,solar'),
@@ -2714,9 +2852,8 @@ function refs(o, out = []) {
   {
     // Shared fixtures of the firmware (tests/host, also run on it7:: by test_plan_cases.cpp and on the web UI by
     // tools/mock_check.js): runs (days modes) and ovDay (overlap windows), the strategy's own copies.
-    const fs = require('fs'),
-      host = FIX;
-    const rj = JSON.parse(fs.readFileSync(path.join(host, 'runs_cases.json'), 'utf8'));
+    const fs = require('fs');
+    const rj = JSON.parse(fs.readFileSync(fixture('runs_cases.json'), 'utf8'));
     const slot = ([dm, N, a, mask]) => ({
       dm,
       n: N,
@@ -2725,7 +2862,7 @@ function refs(o, out = []) {
     });
     for (const k of rj.cases)
       ok(!!lib.runs(slot(k.r), k.dn) === !!k.run, `runs ${k.id}: ${k.desc}`);
-    const oj = JSON.parse(fs.readFileSync(path.join(host, 'ov_cases.json'), 'utf8'));
+    const oj = JSON.parse(fs.readFileSync(fixture('ov_cases.json'), 'utf8'));
     for (const k of oj.cases) {
       // Device slots: [start, dur, enabled, mask, mode, N, From]; rows not listed are off.
       const Z = Array.from({ length: oj.nz }, () => ({
@@ -2756,7 +2893,7 @@ function refs(o, out = []) {
     // Blocked Controls parity (the firmware's ctl_cases.json and controls.json): the list parses in the firmware's control
     // order and back, and every code has its text in each language; find:on is not a reason (a press restarts it).
     const fs = require('fs'),
-      rd = (f) => JSON.parse(fs.readFileSync(path.join(FIX, f), 'utf8'));
+      rd = (f) => JSON.parse(fs.readFileSync(fixture(f), 'utf8'));
     const cj = rd('ctl_cases.json'),
       CJ = rd('controls.json'),
       ORD = CJ.order;
@@ -2765,7 +2902,8 @@ function refs(o, out = []) {
         JSON.stringify(lib.ctlList('unavailable')) === '{}',
       'ctl: empty and unavailable lists',
     );
-    const langs = ['en', 'it', 'de', 'fr', 'es', 'pt'].map((l) => [l, lib.tr(l)]);
+    // The card's languages: those build.py inlined from the firmware's list (devboot.h LANGS[]), never typed here.
+    const langs = Object.keys(lib.I18N).map((l) => [l, lib.tr(l)]);
     for (const k of cj.cases) {
       const o = lib.ctlList(k.list),
         ks = Object.keys(o);
@@ -2815,9 +2953,26 @@ function refs(o, out = []) {
           `controls.json ${c}:${code}: en "${ws[0][1]}" = "${x.en}"`,
         );
       }
+    // Copies of firmware rules in the strategy, on shared fixtures: IMPZ (Units = Auto) against it7::tz_imperial
+    // (tzimp.json), the plant type options against the it7::et0::PT_* order (codes.json pt). Neither is exported:
+    // read from the built file, so the check covers what HA loads.
+    {
+      const dist = fs.readFileSync(path.join(__dirname, '..', 'dist', 'irry-the-seven.js'), 'utf8'),
+        mi = /const IMPZ =\s*(\/.*\/);/.exec(dist),
+        IMPZ = mi && new RegExp(eval(mi[1]));
+      ok(!!IMPZ, 'IMPZ found in dist');
+      if (IMPZ)
+        for (const k of rd('tzimp.json').cases)
+          ok(+IMPZ.test(k.in) === k.out, `IMPZ ${k.in}: ${+IMPZ.test(k.in)}, firmware ${k.out}`);
+      const mp = /\n  plant: \{([^}]*)\}/.exec(dist),
+        pt = mp ? [...mp[1].matchAll(/K\('([a-z_]+)'\)|'(m_pt_[a-z]+)'/g)].map((m) => m[1] || m[2]) : null,
+        cpt = rd('codes.json').pt;
+      ok(JSON.stringify(pt) === JSON.stringify(cpt), `plant types: strategy ${JSON.stringify(pt)}, codes.json ${JSON.stringify(cpt)}`);
+      for (const [l, tl] of langs) for (const k of cpt) ok(tl(k) && tl(k) !== k, `plant type ${k} ${l}: ${tl(k)}`);
+    }
     // The "ac" object of every /irr/status fixture: known controls and codes, each with its reason.
     for (const f of fs
-      .readdirSync(path.join(FIX, 'status'))
+      .readdirSync(fixture('status'))
       .filter((x) => x.endsWith('.json') && !x.includes('schema'))) {
       const ac = rd(`status/${f}`).out.ac || {};
       ok(
@@ -2922,7 +3077,8 @@ function refs(o, out = []) {
       const got = fs(f, v);
       ok(got === want, `security ${f} "${v}": ${got} (expected ${want})`);
     }
-    for (const l of ['en', 'it', 'de', 'fr', 'es', 'pt']) {
+    for (const l of Object.keys(lib.I18N)) {
+      // every language the build inlined (the firmware's list)
       const tl = lib.tr(l),
         w =
           fs('secev', '43 lock admin 192.168.1.23 30', tl) + fs('bans', '1.2.3.4 until 10:42', tl);
@@ -3088,6 +3244,73 @@ function refs(o, out = []) {
       SR({}, h3, h3n) === true &&
         (await DS.generate({}, h3n)).views[0].sections[0].cards[0].heading === 'Aiuole',
       'regenerate and order: renamed in HA',
+    );
+  }
+  // M-454: an Irry Weather (no valve, only the get action) beside an Irry The Seven, and a stale node left by a board
+  // that was once at its address (HA keeps its actions, the calls fail "Not connected"). The weather station gets its
+  // own node and only the views that apply to it; its Ecowitt card shows the upload, not "loading" for ever.
+  {
+    const DS = reg['ll-strategy-dashboard-irry-the-seven'];
+    const A = { dev: 'devA', devName: 'Orto', prefix: 'irry_a', mac: 'aa:bb:cc:00:00:0a', node: 'it7ws_00000a' };
+    const W = {
+      dev: 'devW',
+      devName: 'Irry Weather 00000e',
+      prefix: 'irry_w',
+      mac: 'aa:bb:cc:00:00:0e',
+      node: 'iwx_00000e',
+      zones: 0,
+      actions: ['get'],
+      // The entities an Irry Weather 0.2.3 publishes (those of the IT7 fixture it shares are kept, by name).
+      only: (
+        'rain_over_threshold rain_value_valid security_login_lockout time_valid weather_battery ' +
+        'weather_water_leak wi_fi_fallback_active wind_over_threshold find_device firmware_check ' +
+        'firmware_install restart rain_skip_threshold wind_gust_threshold wind_mean_threshold et0_method ' +
+        'firmware_update_mode units altitude altitude_source blocked_controls et0_yesterday ' +
+        'firmware_last_check firmware_source firmware_update_status internet ip_address last_event latitude ' +
+        'longitude moon_illumination moon_phase position_source problems public_weather rain_last_24h rtc ' +
+        'security_active_bans security_ban_list security_failed_logins security_last_event sunrise sunset ' +
+        'time_source time_zone tls_certificate_fingerprint tls_key_fingerprint uptime weather_data ' +
+        'weather_days_used weather_fallback weather_feed weather_humidity weather_indoor_humidity ' +
+        'weather_indoor_temperature weather_last_update weather_pressure weather_pressure_sea_level ' +
+        'weather_rain_event weather_rain_rate weather_rain_today weather_solar_radiation weather_temperature ' +
+        'weather_uv_index weather_wind_direction weather_wind_gust weather_wind_speed wi_fi_network ' +
+        'wi_fi_signal wind_mean_10_min rain_attribute rain_entity weather_prefix'
+      ).split(' '),
+    };
+    const hw = fakeMulti([A, W]);
+    for (const a of ['rapid', 'set_slot', 'get', 'zone']) hw.services.esphome[`it7ws_00000f_${a}`] = {};
+    hw.down = ['it7ws_00000f'];
+    hw.getData = { ecoraw: { age: 12, f: { tempc: '18', humidity: '50', windspeedkmh: '5' } } };
+    const mw = lib.irryModel(hw, 'devW'),
+      ma = lib.irryModel(hw, 'devA');
+    ok(
+      mw.action('get') === 'iwx_00000e_get' && mw.action('rapid') === null,
+      `ITW: its own node ${mw.action('get')}`,
+    );
+    ok(ma.action('get') === 'it7ws_00000a_get', `ITW beside IT7: IT7 node kept ${ma.action('get')}`);
+    const dw = await DS.generate({ device: 'devW' }, hw),
+      jw = JSON.stringify(dw);
+    ok(
+      dw.views.map((v) => v.path).join() === 'status,weather,settings',
+      `ITW: views ${dw.views.map((v) => v.path)}`,
+    );
+    ok(
+      dw.views.every((v) => !v.sections || v.sections.every((x) => x.cards.some((c) => c.type !== 'heading'))),
+      'ITW: no section holding only its heading',
+    );
+    ok(!jw.includes('irry_a_') && !jw.includes('it7ws_'), 'ITW: nothing of another device');
+    ok(
+      (await DS.generate({ device: 'devA' }, hw)).views.map((v) => v.path).join() ===
+        'status,irrigation,day,weather,settings',
+      'IT7 beside ITW: views unchanged',
+    );
+    const ec = mk(lib.IrryEcoCard, { device: 'devW' }, hw);
+    await tick();
+    await tick();
+    ec.card.hass = hw;
+    ok(
+      ec.html().includes(t('es_g_out')) && !ec.html().includes(t('loading')),
+      `ITW: Ecowitt card fed by get ecoraw ${ec.html().replace(/<style>[^]*<\/style>/, '').slice(0, 200)}`,
     );
   }
   console.log(`test.cjs: ${n} checks, ${fail} failed`);

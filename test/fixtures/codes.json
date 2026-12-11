@@ -1,0 +1,4 @@
+{"about": "Code tables (S14) whose numbers the firmware publishes and the pages word. fu_err: it7::FU_ERR of modules/update/fw/fwcore.h (index = s of the security event fw_refused), worded by src/ui/js/21_tab_sistema.js as 'e_' + key. pt: plant types in the it7::et0::PT_* order of modules/weather/fw/et0.h (the last = PT_NONE, not adapted), i18n keys of src/ui/js/21_tab_sistema_irr.js PT and of the HA strategy. net_confirm: the answer of POST /irr/net_confirm by status trial.ph (modules/net/fw/netapi.h, 3.1.8-rc.2; '' = 200, else the 400 err), worded as 'e_' + err. Run by tests/host/test_plan_cases.cpp, tools/mock_check.js and ha/test/test.cjs.",
+ "fu_err": ["", "fw_sig", "fw_unsigned", "fw_img", "fw_write", "fw_old", "fw_timeout", "fw_key", "fw_min"],
+ "net_confirm": ["notrial", "trial", "", "trial"],
+ "pt": ["m_pt_cool", "m_pt_warm", "m_pt_beds", "m_pt_veg", "m_pt_tree", "m_pt_dry", "m_pt_none"]}

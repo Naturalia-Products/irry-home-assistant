@@ -3,28 +3,11 @@
  "domains": {
   "sensor": [
    {
-    "name": "Security Active Bans",
-    "state_class": "measurement",
+    "name": "Altitude",
+    "unit_of_measurement": "m",
+    "device_class": "distance",
     "entity_category": "diagnostic",
-    "icon": "mdi:account-lock",
     "accuracy_decimals": 0,
-    "example": "1",
-    "ex_src": "typical: banned IP addresses now"
-   },
-   {
-    "name": "Security Failed Logins",
-    "state_class": "total_increasing",
-    "entity_category": "diagnostic",
-    "icon": "mdi:account-alert",
-    "accuracy_decimals": 0,
-    "example": "3",
-    "ex_src": "typical: failed sign-ins since boot"
-   },
-   {
-    "name": "Rain Last 24h",
-    "unit_of_measurement": "mm",
-    "state_class": "measurement",
-    "accuracy_decimals": 1,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
@@ -45,37 +28,74 @@
     "ex_src": "until the first publish"
    },
    {
-    "name": "Weather Days Used",
+    "name": "Latitude",
+    "unit_of_measurement": "°",
     "entity_category": "diagnostic",
-    "icon": "mdi:calendar-range",
+    "icon": "mdi:latitude",
+    "accuracy_decimals": 4,
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Longitude",
+    "unit_of_measurement": "°",
+    "entity_category": "diagnostic",
+    "icon": "mdi:longitude",
+    "accuracy_decimals": 4,
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Moon Illumination",
+    "unit_of_measurement": "%",
+    "icon": "mdi:moon-full",
     "accuracy_decimals": 0,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
    {
-    "name": "Wind Mean 10 min",
-    "unit_of_measurement": "m/s",
-    "device_class": "wind_speed",
+    "name": "Rain Last 24h",
+    "unit_of_measurement": "mm",
     "state_class": "measurement",
     "accuracy_decimals": 1,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
    {
-    "name": "Weather Wind Gust",
-    "unit_of_measurement": "m/s",
-    "device_class": "wind_speed",
+    "name": "Security Active Bans",
     "state_class": "measurement",
-    "accuracy_decimals": 1,
+    "entity_category": "diagnostic",
+    "icon": "mdi:account-lock",
+    "accuracy_decimals": 0,
+    "example": "1",
+    "ex_src": "typical: banned IP addresses now"
+   },
+   {
+    "name": "Security Failed Logins",
+    "state_class": "total_increasing",
+    "entity_category": "diagnostic",
+    "icon": "mdi:account-alert",
+    "accuracy_decimals": 0,
+    "example": "3",
+    "ex_src": "typical: failed sign-ins since boot"
+   },
+   {
+    "name": "Uptime",
+    "unit_of_measurement": "s",
+    "device_class": "duration",
+    "state_class": "total_increasing",
+    "entity_category": "diagnostic",
+    "icon": "mdi:timer-outline",
+    "accuracy_decimals": 0,
+    "type": "seconds",
     "example": "unknown",
     "ex_src": "until the first publish"
    },
    {
-    "name": "Weather Temperature",
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "state_class": "measurement",
-    "accuracy_decimals": 1,
+    "name": "Weather Days Used",
+    "entity_category": "diagnostic",
+    "icon": "mdi:calendar-range",
+    "accuracy_decimals": 0,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
@@ -89,27 +109,44 @@
     "ex_src": "until the first publish"
    },
    {
-    "name": "Weather Wind Speed",
-    "unit_of_measurement": "m/s",
-    "device_class": "wind_speed",
+    "name": "Weather Indoor Humidity",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "state_class": "measurement",
+    "accuracy_decimals": 0,
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Weather Indoor Temperature",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
     "state_class": "measurement",
     "accuracy_decimals": 1,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
    {
-    "name": "Weather Wind Direction",
-    "unit_of_measurement": "°",
-    "device_class": "wind_direction",
-    "state_class": "measurement_angle",
+    "name": "Weather Lightning Count",
+    "state_class": "total_increasing",
+    "icon": "mdi:flash",
     "accuracy_decimals": 0,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
    {
-    "name": "Weather Solar Radiation",
-    "unit_of_measurement": "W/m²",
-    "device_class": "irradiance",
+    "name": "Weather Lightning Distance",
+    "unit_of_measurement": "km",
+    "device_class": "distance",
+    "state_class": "measurement",
+    "accuracy_decimals": 0,
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Weather PM2.5",
+    "unit_of_measurement": "µg/m³",
+    "device_class": "pm25",
     "state_class": "measurement",
     "accuracy_decimals": 0,
     "example": "unknown",
@@ -134,38 +171,11 @@
     "ex_src": "until the first publish"
    },
    {
-    "name": "Weather Rain Today",
+    "name": "Weather Rain Event",
     "unit_of_measurement": "mm",
     "device_class": "precipitation",
     "state_class": "total_increasing",
     "accuracy_decimals": 1,
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Weather Indoor Temperature",
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "state_class": "measurement",
-    "accuracy_decimals": 1,
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Weather Indoor Humidity",
-    "unit_of_measurement": "%",
-    "device_class": "humidity",
-    "state_class": "measurement",
-    "accuracy_decimals": 0,
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Weather UV Index",
-    "unit_of_measurement": "UV index",
-    "state_class": "measurement",
-    "icon": "mdi:sun-wireless",
-    "accuracy_decimals": 0,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
@@ -179,7 +189,7 @@
     "ex_src": "until the first publish"
    },
    {
-    "name": "Weather Rain Event",
+    "name": "Weather Rain Today",
     "unit_of_measurement": "mm",
     "device_class": "precipitation",
     "state_class": "total_increasing",
@@ -224,63 +234,56 @@
     "ex_src": "until the first publish"
    },
    {
-    "name": "Weather Lightning Distance",
-    "unit_of_measurement": "km",
-    "device_class": "distance",
+    "name": "Weather Solar Radiation",
+    "unit_of_measurement": "W/m²",
+    "device_class": "irradiance",
     "state_class": "measurement",
     "accuracy_decimals": 0,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
    {
-    "name": "Weather Lightning Count",
-    "state_class": "total_increasing",
-    "icon": "mdi:flash",
-    "accuracy_decimals": 0,
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Weather PM2.5",
-    "unit_of_measurement": "µg/m³",
-    "device_class": "pm25",
+    "name": "Weather Temperature",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
     "state_class": "measurement",
+    "accuracy_decimals": 1,
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Weather UV Index",
+    "unit_of_measurement": "UV index",
+    "state_class": "measurement",
+    "icon": "mdi:sun-wireless",
     "accuracy_decimals": 0,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
    {
-    "name": "Latitude",
+    "name": "Weather Wind Direction",
     "unit_of_measurement": "°",
-    "entity_category": "diagnostic",
-    "icon": "mdi:latitude",
-    "accuracy_decimals": 4,
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Longitude",
-    "unit_of_measurement": "°",
-    "entity_category": "diagnostic",
-    "icon": "mdi:longitude",
-    "accuracy_decimals": 4,
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Moon Illumination",
-    "unit_of_measurement": "%",
-    "icon": "mdi:moon-full",
+    "device_class": "wind_direction",
+    "state_class": "measurement_angle",
     "accuracy_decimals": 0,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
    {
-    "name": "Altitude",
-    "unit_of_measurement": "m",
-    "device_class": "distance",
-    "entity_category": "diagnostic",
-    "accuracy_decimals": 0,
+    "name": "Weather Wind Gust",
+    "unit_of_measurement": "m/s",
+    "device_class": "wind_speed",
+    "state_class": "measurement",
+    "accuracy_decimals": 1,
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Weather Wind Speed",
+    "unit_of_measurement": "m/s",
+    "device_class": "wind_speed",
+    "state_class": "measurement",
+    "accuracy_decimals": 1,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
@@ -295,14 +298,11 @@
     "ex_src": "until the first publish"
    },
    {
-    "name": "Uptime",
-    "unit_of_measurement": "s",
-    "device_class": "duration",
-    "state_class": "total_increasing",
-    "entity_category": "diagnostic",
-    "icon": "mdi:timer-outline",
-    "accuracy_decimals": 0,
-    "type": "seconds",
+    "name": "Wind Mean 10 min",
+    "unit_of_measurement": "m/s",
+    "device_class": "wind_speed",
+    "state_class": "measurement",
+    "accuracy_decimals": 1,
     "example": "unknown",
     "ex_src": "until the first publish"
    },
@@ -365,11 +365,35 @@
   ],
   "binary_sensor": [
    {
+    "name": "Rain Skip Active",
+    "icon": "mdi:weather-pouring",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Rain Value Valid",
+    "entity_category": "diagnostic",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
     "name": "Security Login Lockout",
     "device_class": "problem",
     "entity_category": "diagnostic",
     "example": "off",
     "ex_src": "typical: on while sign-in is locked"
+   },
+   {
+    "name": "Time Valid",
+    "entity_category": "diagnostic",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Valve Power",
+    "icon": "mdi:flash",
+    "example": "off",
+    "ex_src": "typical"
    },
    {
     "name": "Weather Battery",
@@ -385,18 +409,6 @@
     "ex_src": "typical"
    },
    {
-    "name": "Rain Value Valid",
-    "entity_category": "diagnostic",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Time Valid",
-    "entity_category": "diagnostic",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
     "name": "Wi-Fi Fallback Active",
     "entity_category": "diagnostic",
     "icon": "mdi:wifi-arrow-left-right",
@@ -404,20 +416,8 @@
     "ex_src": "typical"
    },
    {
-    "name": "Valve Power",
-    "icon": "mdi:flash",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
     "name": "Wind Over Threshold",
     "icon": "mdi:weather-windy",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Rain Skip Active",
-    "icon": "mdi:weather-pouring",
     "example": "off",
     "ex_src": "typical"
    }
@@ -436,44 +436,8 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 1 Sheltered from Rain",
-    "icon": "mdi:umbrella-outline",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 1 Sheltered from Wind",
-    "icon": "mdi:weather-windy-variant",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
     "name": "Zone 1 Manual",
     "icon": "mdi:sprinkler-variant",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 1 S1 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 1 S2 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 1 S3 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 1 S1 Enable",
-    "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
    },
@@ -513,7 +477,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 1 S2 Enable",
+    "name": "Zone 1 S1 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 1 S1 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -554,7 +524,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 1 S3 Enable",
+    "name": "Zone 1 S2 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 1 S2 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -595,13 +571,25 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 2 Sheltered from Rain",
+    "name": "Zone 1 S3 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 1 S3 Enable",
+    "icon": "mdi:calendar-check",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 1 Sheltered from Rain",
     "icon": "mdi:umbrella-outline",
     "example": "off",
     "ex_src": "typical"
    },
    {
-    "name": "Zone 2 Sheltered from Wind",
+    "name": "Zone 1 Sheltered from Wind",
     "icon": "mdi:weather-windy-variant",
     "example": "off",
     "ex_src": "typical"
@@ -609,30 +597,6 @@
    {
     "name": "Zone 2 Manual",
     "icon": "mdi:sprinkler-variant",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 2 S1 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 2 S2 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 2 S3 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 2 S1 Enable",
-    "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
    },
@@ -672,7 +636,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 2 S2 Enable",
+    "name": "Zone 2 S1 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 2 S1 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -713,7 +683,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 2 S3 Enable",
+    "name": "Zone 2 S2 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 2 S2 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -754,13 +730,25 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 3 Sheltered from Rain",
+    "name": "Zone 2 S3 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 2 S3 Enable",
+    "icon": "mdi:calendar-check",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 2 Sheltered from Rain",
     "icon": "mdi:umbrella-outline",
     "example": "off",
     "ex_src": "typical"
    },
    {
-    "name": "Zone 3 Sheltered from Wind",
+    "name": "Zone 2 Sheltered from Wind",
     "icon": "mdi:weather-windy-variant",
     "example": "off",
     "ex_src": "typical"
@@ -768,30 +756,6 @@
    {
     "name": "Zone 3 Manual",
     "icon": "mdi:sprinkler-variant",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 3 S1 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 3 S2 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 3 S3 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 3 S1 Enable",
-    "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
    },
@@ -831,7 +795,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 3 S2 Enable",
+    "name": "Zone 3 S1 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 3 S1 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -872,7 +842,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 3 S3 Enable",
+    "name": "Zone 3 S2 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 3 S2 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -913,13 +889,25 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 4 Sheltered from Rain",
+    "name": "Zone 3 S3 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 3 S3 Enable",
+    "icon": "mdi:calendar-check",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 3 Sheltered from Rain",
     "icon": "mdi:umbrella-outline",
     "example": "off",
     "ex_src": "typical"
    },
    {
-    "name": "Zone 4 Sheltered from Wind",
+    "name": "Zone 3 Sheltered from Wind",
     "icon": "mdi:weather-windy-variant",
     "example": "off",
     "ex_src": "typical"
@@ -927,30 +915,6 @@
    {
     "name": "Zone 4 Manual",
     "icon": "mdi:sprinkler-variant",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 4 S1 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 4 S2 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 4 S3 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 4 S1 Enable",
-    "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
    },
@@ -990,7 +954,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 4 S2 Enable",
+    "name": "Zone 4 S1 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 4 S1 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -1031,7 +1001,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 4 S3 Enable",
+    "name": "Zone 4 S2 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 4 S2 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -1072,13 +1048,25 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 5 Sheltered from Rain",
+    "name": "Zone 4 S3 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 4 S3 Enable",
+    "icon": "mdi:calendar-check",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 4 Sheltered from Rain",
     "icon": "mdi:umbrella-outline",
     "example": "off",
     "ex_src": "typical"
    },
    {
-    "name": "Zone 5 Sheltered from Wind",
+    "name": "Zone 4 Sheltered from Wind",
     "icon": "mdi:weather-windy-variant",
     "example": "off",
     "ex_src": "typical"
@@ -1086,30 +1074,6 @@
    {
     "name": "Zone 5 Manual",
     "icon": "mdi:sprinkler-variant",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 5 S1 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 5 S2 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 5 S3 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 5 S1 Enable",
-    "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
    },
@@ -1149,7 +1113,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 5 S2 Enable",
+    "name": "Zone 5 S1 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 5 S1 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -1190,7 +1160,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 5 S3 Enable",
+    "name": "Zone 5 S2 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 5 S2 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -1231,13 +1207,25 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 6 Sheltered from Rain",
+    "name": "Zone 5 S3 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 5 S3 Enable",
+    "icon": "mdi:calendar-check",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 5 Sheltered from Rain",
     "icon": "mdi:umbrella-outline",
     "example": "off",
     "ex_src": "typical"
    },
    {
-    "name": "Zone 6 Sheltered from Wind",
+    "name": "Zone 5 Sheltered from Wind",
     "icon": "mdi:weather-windy-variant",
     "example": "off",
     "ex_src": "typical"
@@ -1245,30 +1233,6 @@
    {
     "name": "Zone 6 Manual",
     "icon": "mdi:sprinkler-variant",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 6 S1 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 6 S2 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 6 S3 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 6 S1 Enable",
-    "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
    },
@@ -1308,7 +1272,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 6 S2 Enable",
+    "name": "Zone 6 S1 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 6 S1 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -1349,7 +1319,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 6 S3 Enable",
+    "name": "Zone 6 S2 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 6 S2 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -1390,13 +1366,25 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 7 Sheltered from Rain",
+    "name": "Zone 6 S3 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 6 S3 Enable",
+    "icon": "mdi:calendar-check",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 6 Sheltered from Rain",
     "icon": "mdi:umbrella-outline",
     "example": "off",
     "ex_src": "typical"
    },
    {
-    "name": "Zone 7 Sheltered from Wind",
+    "name": "Zone 6 Sheltered from Wind",
     "icon": "mdi:weather-windy-variant",
     "example": "off",
     "ex_src": "typical"
@@ -1404,30 +1392,6 @@
    {
     "name": "Zone 7 Manual",
     "icon": "mdi:sprinkler-variant",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 7 S1 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 7 S2 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 7 S3 All Days",
-    "icon": "mdi:calendar-multiselect",
-    "example": "off",
-    "ex_src": "typical"
-   },
-   {
-    "name": "Zone 7 S1 Enable",
-    "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
    },
@@ -1467,7 +1431,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 7 S2 Enable",
+    "name": "Zone 7 S1 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 7 S1 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -1508,7 +1478,13 @@
     "ex_src": "typical"
    },
    {
-    "name": "Zone 7 S3 Enable",
+    "name": "Zone 7 S2 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 7 S2 Enable",
     "icon": "mdi:calendar-check",
     "example": "off",
     "ex_src": "typical"
@@ -1547,6 +1523,30 @@
     "name": "Zone 7 S3 7-Sun",
     "example": "off",
     "ex_src": "typical"
+   },
+   {
+    "name": "Zone 7 S3 All Days",
+    "icon": "mdi:calendar-multiselect",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 7 S3 Enable",
+    "icon": "mdi:calendar-check",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 7 Sheltered from Rain",
+    "icon": "mdi:umbrella-outline",
+    "example": "off",
+    "ex_src": "typical"
+   },
+   {
+    "name": "Zone 7 Sheltered from Wind",
+    "icon": "mdi:weather-windy-variant",
+    "example": "off",
+    "ex_src": "typical"
    }
   ],
   "button": [
@@ -1557,28 +1557,8 @@
     "ex_src": "stateless: the last press time"
    },
    {
-    "name": "Ignore Wind",
-    "icon": "mdi:weather-windy-variant",
-    "example": "unknown",
-    "ex_src": "stateless: the last press time"
-   },
-   {
     "name": "Find Device",
     "icon": "mdi:map-marker-radius",
-    "example": "unknown",
-    "ex_src": "stateless: the last press time"
-   },
-   {
-    "name": "Irrigation Calibrate",
-    "entity_category": "config",
-    "icon": "mdi:tune-variant",
-    "example": "unknown",
-    "ex_src": "stateless: the last press time"
-   },
-   {
-    "name": "Restart",
-    "device_class": "restart",
-    "entity_category": "config",
     "example": "unknown",
     "ex_src": "stateless: the last press time"
    },
@@ -1597,6 +1577,26 @@
     "ex_src": "stateless: the last press time"
    },
    {
+    "name": "Ignore Wind",
+    "icon": "mdi:weather-windy-variant",
+    "example": "unknown",
+    "ex_src": "stateless: the last press time"
+   },
+   {
+    "name": "Irrigation Calibrate",
+    "entity_category": "config",
+    "icon": "mdi:tune-variant",
+    "example": "unknown",
+    "ex_src": "stateless: the last press time"
+   },
+   {
+    "name": "Restart",
+    "device_class": "restart",
+    "entity_category": "config",
+    "example": "unknown",
+    "ex_src": "stateless: the last press time"
+   },
+   {
     "name": "Silence Alarm",
     "icon": "mdi:bell-off-outline",
     "example": "unknown",
@@ -1605,15 +1605,15 @@
   ],
   "number": [
    {
-    "name": "Rain Skip Threshold",
-    "unit_of_measurement": "mm",
+    "name": "Aux Off Delay",
+    "unit_of_measurement": "s",
     "entity_category": "config",
-    "icon": "mdi:weather-rainy",
+    "icon": "mdi:timer-stop-outline",
     "min_value": 0.0,
-    "max_value": 20.0,
-    "step": 0.5,
+    "max_value": 600.0,
+    "step": 1.0,
     "mode": "BOX",
-    "example": "2.0",
+    "example": "120.0",
     "ex_src": "default"
    },
    {
@@ -1629,15 +1629,15 @@
     "ex_src": "default"
    },
    {
-    "name": "Aux Off Delay",
-    "unit_of_measurement": "s",
+    "name": "Irrigation Reference ET0",
+    "unit_of_measurement": "mm",
     "entity_category": "config",
-    "icon": "mdi:timer-stop-outline",
-    "min_value": 0.0,
-    "max_value": 600.0,
-    "step": 1.0,
+    "icon": "mdi:water-thermometer",
+    "min_value": 3.0,
+    "max_value": 8.0,
+    "step": 0.1,
     "mode": "BOX",
-    "example": "120.0",
+    "example": "3.0",
     "ex_src": "default"
    },
    {
@@ -1653,16 +1653,16 @@
     "ex_src": "default"
    },
    {
-    "name": "Wind Mean Threshold",
-    "unit_of_measurement": "m/s",
+    "name": "Rain Skip Threshold",
+    "unit_of_measurement": "mm",
     "entity_category": "config",
-    "icon": "mdi:weather-windy",
+    "icon": "mdi:weather-rainy",
     "min_value": 0.0,
-    "max_value": 25.5,
-    "step": 0.1,
+    "max_value": 20.0,
+    "step": 0.5,
     "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "typical: minimum"
+    "example": "2.0",
+    "ex_src": "default"
    },
    {
     "name": "Wind Gust Threshold",
@@ -1677,41 +1677,19 @@
     "ex_src": "typical: minimum"
    },
    {
-    "name": "Irrigation Reference ET0",
-    "unit_of_measurement": "mm",
+    "name": "Wind Mean Threshold",
+    "unit_of_measurement": "m/s",
     "entity_category": "config",
-    "icon": "mdi:water-thermometer",
-    "min_value": 3.0,
-    "max_value": 8.0,
+    "icon": "mdi:weather-windy",
+    "min_value": 0.0,
+    "max_value": 25.5,
     "step": 0.1,
     "mode": "BOX",
-    "example": "3.0",
-    "ex_src": "default"
+    "example": "0.0",
+    "ex_src": "typical: minimum"
    },
    {
     "name": "Zone 1 S1 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 1 S2 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 1 S3 Duration",
     "unit_of_measurement": "min",
     "icon": "mdi:timer-sand",
     "min_value": 0.0,
@@ -1733,6 +1711,17 @@
     "ex_src": "default"
    },
    {
+    "name": "Zone 1 S2 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
+    "ex_src": "default"
+   },
+   {
     "name": "Zone 1 S2 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -1741,6 +1730,17 @@
     "step": 1.0,
     "mode": "BOX",
     "example": "2.0",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 1 S3 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
     "ex_src": "default"
    },
    {
@@ -1766,28 +1766,6 @@
     "ex_src": "default"
    },
    {
-    "name": "Zone 2 S2 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 2 S3 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
     "name": "Zone 2 S1 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -1799,6 +1777,17 @@
     "ex_src": "default"
    },
    {
+    "name": "Zone 2 S2 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
+    "ex_src": "default"
+   },
+   {
     "name": "Zone 2 S2 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -1807,6 +1796,17 @@
     "step": 1.0,
     "mode": "BOX",
     "example": "2.0",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 2 S3 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
     "ex_src": "default"
    },
    {
@@ -1832,28 +1832,6 @@
     "ex_src": "default"
    },
    {
-    "name": "Zone 3 S2 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 3 S3 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
     "name": "Zone 3 S1 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -1865,6 +1843,17 @@
     "ex_src": "default"
    },
    {
+    "name": "Zone 3 S2 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
+    "ex_src": "default"
+   },
+   {
     "name": "Zone 3 S2 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -1873,6 +1862,17 @@
     "step": 1.0,
     "mode": "BOX",
     "example": "2.0",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 3 S3 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
     "ex_src": "default"
    },
    {
@@ -1898,28 +1898,6 @@
     "ex_src": "default"
    },
    {
-    "name": "Zone 4 S2 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 4 S3 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
     "name": "Zone 4 S1 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -1931,6 +1909,17 @@
     "ex_src": "default"
    },
    {
+    "name": "Zone 4 S2 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
+    "ex_src": "default"
+   },
+   {
     "name": "Zone 4 S2 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -1939,6 +1928,17 @@
     "step": 1.0,
     "mode": "BOX",
     "example": "2.0",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 4 S3 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
     "ex_src": "default"
    },
    {
@@ -1964,28 +1964,6 @@
     "ex_src": "default"
    },
    {
-    "name": "Zone 5 S2 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 5 S3 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
     "name": "Zone 5 S1 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -1997,6 +1975,17 @@
     "ex_src": "default"
    },
    {
+    "name": "Zone 5 S2 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
+    "ex_src": "default"
+   },
+   {
     "name": "Zone 5 S2 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -2005,6 +1994,17 @@
     "step": 1.0,
     "mode": "BOX",
     "example": "2.0",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 5 S3 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
     "ex_src": "default"
    },
    {
@@ -2030,28 +2030,6 @@
     "ex_src": "default"
    },
    {
-    "name": "Zone 6 S2 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 6 S3 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
     "name": "Zone 6 S1 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -2063,6 +2041,17 @@
     "ex_src": "default"
    },
    {
+    "name": "Zone 6 S2 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
+    "ex_src": "default"
+   },
+   {
     "name": "Zone 6 S2 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -2071,6 +2060,17 @@
     "step": 1.0,
     "mode": "BOX",
     "example": "2.0",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 6 S3 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
     "ex_src": "default"
    },
    {
@@ -2096,28 +2096,6 @@
     "ex_src": "default"
    },
    {
-    "name": "Zone 7 S2 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 7 S3 Duration",
-    "unit_of_measurement": "min",
-    "icon": "mdi:timer-sand",
-    "min_value": 0.0,
-    "max_value": 180.0,
-    "step": 1.0,
-    "mode": "BOX",
-    "example": "0.0",
-    "ex_src": "default"
-   },
-   {
     "name": "Zone 7 S1 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -2129,6 +2107,17 @@
     "ex_src": "default"
    },
    {
+    "name": "Zone 7 S2 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
+    "ex_src": "default"
+   },
+   {
     "name": "Zone 7 S2 Every N Days",
     "unit_of_measurement": "d",
     "icon": "mdi:calendar-refresh",
@@ -2137,6 +2126,17 @@
     "step": 1.0,
     "mode": "BOX",
     "example": "2.0",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 7 S3 Duration",
+    "unit_of_measurement": "min",
+    "icon": "mdi:timer-sand",
+    "min_value": 0.0,
+    "max_value": 180.0,
+    "step": 1.0,
+    "mode": "BOX",
+    "example": "0.0",
     "ex_src": "default"
    },
    {
@@ -2152,6 +2152,18 @@
    }
   ],
   "select": [
+   {
+    "name": "Alarm Sound",
+    "entity_category": "config",
+    "icon": "mdi:volume-high",
+    "options": [
+     "Off",
+     "On",
+     "Quiet Hours"
+    ],
+    "example": "Off",
+    "ex_src": "default"
+   },
    {
     "name": "Aux Mode",
     "entity_category": "config",
@@ -2178,18 +2190,6 @@
     "ex_src": "default"
    },
    {
-    "name": "Units",
-    "entity_category": "config",
-    "icon": "mdi:ruler",
-    "options": [
-     "Auto",
-     "Metric",
-     "Imperial"
-    ],
-    "example": "Auto",
-    "ex_src": "default"
-   },
-   {
     "name": "Irrigation Method",
     "entity_category": "config",
     "icon": "mdi:calculator-variant",
@@ -2199,6 +2199,18 @@
      "FAO-56"
     ],
     "example": "None",
+    "ex_src": "default"
+   },
+   {
+    "name": "Units",
+    "entity_category": "config",
+    "icon": "mdi:ruler",
+    "options": [
+     "Auto",
+     "Metric",
+     "Imperial"
+    ],
+    "example": "Auto",
     "ex_src": "default"
    },
    {
@@ -2557,24 +2569,20 @@
     ],
     "example": "Weekdays",
     "ex_src": "default"
-   },
-   {
-    "name": "Alarm Sound",
-    "entity_category": "config",
-    "icon": "mdi:volume-high",
-    "options": [
-     "Off",
-     "On",
-     "Quiet Hours"
-    ],
-    "example": "Off",
-    "ex_src": "default"
    }
   ],
   "text": [
    {
     "name": "Aux Label",
     "entity_category": "config",
+    "mode": "TEXT",
+    "example": "",
+    "ex_src": "default"
+   },
+   {
+    "name": "Rain Attribute",
+    "entity_category": "config",
+    "icon": "mdi:code-braces",
     "mode": "TEXT",
     "example": "",
     "ex_src": "default"
@@ -2588,11 +2596,10 @@
     "ex_src": "default"
    },
    {
-    "name": "Rain Attribute",
+    "name": "Sequence Order",
     "entity_category": "config",
-    "icon": "mdi:code-braces",
     "mode": "TEXT",
-    "example": "",
+    "example": "1,2,3,4,5,6",
     "ex_src": "default"
    },
    {
@@ -2651,34 +2658,27 @@
     "mode": "TEXT",
     "example": "",
     "ex_src": "default"
-   },
-   {
-    "name": "Sequence Order",
-    "entity_category": "config",
-    "mode": "TEXT",
-    "example": "1,2,3,4,5,6",
-    "ex_src": "default"
    }
   ],
   "text_sensor": [
    {
-    "name": "Security Last Event",
+    "name": "Altitude Source",
     "entity_category": "diagnostic",
-    "icon": "mdi:shield-account",
-    "example": "12 fail admin 192.168.1.50",
-    "ex_src": "\"<seq> <type> <role> <ip>[ <s>]\" (seccore.h sec_last_str), \"none\" before the first"
+    "icon": "mdi:map-marker-question-outline",
+    "example": "unknown",
+    "ex_src": "until the first publish"
    },
    {
-    "name": "Security Ban List",
+    "name": "Blocked Controls",
     "entity_category": "diagnostic",
-    "icon": "mdi:account-cancel",
-    "example": "192.168.1.50 until 14:35",
-    "ex_src": "\"<ip> until HH:MM\" joined by \"; \" (local time), \"<ip> +<N>s\" while the clock is unknown, \"none\" without bans (http.h sec_banlist)"
+    "icon": "mdi:lock-outline",
+    "example": "meth:nosrc,wxpub:off",
+    "ex_src": "control:code list in the controls.json order (= ctl_cases CT-14)"
    },
    {
-    "name": "Firmware Update Status",
+    "name": "Firmware Last Check",
+    "device_class": "timestamp",
     "entity_category": "diagnostic",
-    "icon": "mdi:update",
     "example": "unknown",
     "ex_src": "until the first publish"
    },
@@ -2690,14 +2690,142 @@
     "ex_src": "until the first publish"
    },
    {
-    "name": "Zone Active",
-    "icon": "mdi:sprinkler",
+    "name": "Firmware Update Status",
+    "entity_category": "diagnostic",
+    "icon": "mdi:update",
     "example": "unknown",
     "ex_src": "until the first publish"
    },
    {
+    "name": "IP Address",
+    "entity_category": "diagnostic",
+    "example": "192.168.1.40",
+    "ex_src": "typical: the address on the network (wifi_info)"
+   },
+   {
+    "name": "Irrigation Overlap Warning",
+    "icon": "mdi:vector-intersection",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Last Event",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Moon Phase",
+    "icon": "mdi:moon-waning-crescent",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Next Irrigation",
+    "device_class": "timestamp",
+    "icon": "mdi:calendar-clock",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Next Sheltered Start",
+    "device_class": "timestamp",
+    "icon": "mdi:umbrella-outline",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Next Sheltered Zone",
+    "icon": "mdi:umbrella-outline",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Position Source",
+    "entity_category": "diagnostic",
+    "icon": "mdi:map-marker-question-outline",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Problems",
+    "entity_category": "diagnostic",
+    "icon": "mdi:alert-circle-outline",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Public Weather",
+    "entity_category": "diagnostic",
+    "icon": "mdi:weather-partly-cloudy",
+    "example": "Station only",
+    "ex_src": "\"Public\" or \"Station only\""
+   },
+   {
+    "name": "R8 Mode",
+    "entity_category": "config",
+    "icon": "mdi:electric-switch",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "RTC",
+    "entity_category": "diagnostic",
+    "icon": "mdi:clock-check-outline",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Security Ban List",
+    "entity_category": "diagnostic",
+    "icon": "mdi:account-cancel",
+    "example": "192.168.1.50 until 14:35",
+    "ex_src": "\"<ip> until HH:MM\" joined by \"; \" (local time), \"<ip> +<N>s\" while the clock is unknown, \"none\" without bans (http.h sec_banlist)"
+   },
+   {
+    "name": "Security Last Event",
+    "entity_category": "diagnostic",
+    "icon": "mdi:shield-account",
+    "example": "12 fail admin 192.168.1.50",
+    "ex_src": "\"<seq> <type> <role> <ip>[ <s>]\" (seccore.h sec_last_str), \"none\" before the first"
+   },
+   {
+    "name": "Sunrise",
+    "device_class": "timestamp",
+    "icon": "mdi:weather-sunset-up",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Sunset",
+    "device_class": "timestamp",
+    "icon": "mdi:weather-sunset-down",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "TLS Certificate Fingerprint",
+    "entity_category": "diagnostic",
+    "icon": "mdi:certificate-outline",
+    "example": "3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6",
+    "ex_src": "SHA-256 of the certificate, same format; unknown until the first key"
+   },
+   {
+    "name": "TLS Key Fingerprint",
+    "entity_category": "diagnostic",
+    "icon": "mdi:certificate",
+    "example": "3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6",
+    "ex_src": "SHA-256 of the public key, 32 colon-separated upper-case bytes (tls.h tls_fp_fmt); unknown until the first key"
+   },
+   {
     "name": "Time Source",
     "entity_category": "diagnostic",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Time Zone",
+    "entity_category": "diagnostic",
+    "icon": "mdi:map-clock-outline",
     "example": "unknown",
     "ex_src": "until the first publish"
    },
@@ -2730,42 +2858,21 @@
     "ex_src": "until the first publish"
    },
    {
-    "name": "Next Irrigation",
-    "device_class": "timestamp",
-    "icon": "mdi:calendar-clock",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Problems",
+    "name": "Wi-Fi Network",
     "entity_category": "diagnostic",
-    "icon": "mdi:alert-circle-outline",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Blocked Controls",
-    "entity_category": "diagnostic",
-    "icon": "mdi:lock-outline",
-    "example": "meth:nosrc,wxpub:off",
-    "ex_src": "control:code list in the controls.json order (= ctl_cases CT-14)"
-   },
-   {
-    "name": "Public Weather",
-    "entity_category": "diagnostic",
-    "icon": "mdi:weather-partly-cloudy",
-    "example": "Station only",
-    "ex_src": "\"Public\" or \"Station only\""
-   },
-   {
-    "name": "Irrigation Overlap Warning",
-    "icon": "mdi:vector-intersection",
+    "icon": "mdi:wifi",
     "example": "unknown",
     "ex_src": "until the first publish"
    },
    {
     "name": "Wind Pause",
     "icon": "mdi:pause-octagon-outline",
+    "example": "unknown",
+    "ex_src": "until the first publish"
+   },
+   {
+    "name": "Wind Paused Zones",
+    "icon": "mdi:pause-circle-outline",
     "example": "unknown",
     "ex_src": "until the first publish"
    },
@@ -2777,8 +2884,9 @@
     "ex_src": "until the first publish"
    },
    {
-    "name": "Wind Paused Zones",
-    "icon": "mdi:pause-circle-outline",
+    "name": "Wind Skip At",
+    "device_class": "timestamp",
+    "icon": "mdi:skip-next-circle-outline",
     "example": "unknown",
     "ex_src": "until the first publish"
    },
@@ -2787,113 +2895,6 @@
     "icon": "mdi:timer-sand",
     "example": "unknown",
     "ex_src": "until the first publish"
-   },
-   {
-    "name": "Wind Skip At",
-    "device_class": "timestamp",
-    "icon": "mdi:skip-next-circle-outline",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Next Sheltered Start",
-    "device_class": "timestamp",
-    "icon": "mdi:umbrella-outline",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Next Sheltered Zone",
-    "icon": "mdi:umbrella-outline",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Position Source",
-    "entity_category": "diagnostic",
-    "icon": "mdi:map-marker-question-outline",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Altitude Source",
-    "entity_category": "diagnostic",
-    "icon": "mdi:map-marker-question-outline",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Time Zone",
-    "entity_category": "diagnostic",
-    "icon": "mdi:map-clock-outline",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "RTC",
-    "entity_category": "diagnostic",
-    "icon": "mdi:clock-check-outline",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Firmware Last Check",
-    "device_class": "timestamp",
-    "entity_category": "diagnostic",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Sunrise",
-    "device_class": "timestamp",
-    "icon": "mdi:weather-sunset-up",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Sunset",
-    "device_class": "timestamp",
-    "icon": "mdi:weather-sunset-down",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Moon Phase",
-    "icon": "mdi:moon-waning-crescent",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Last Event",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "Wi-Fi Network",
-    "entity_category": "diagnostic",
-    "icon": "mdi:wifi",
-    "example": "unknown",
-    "ex_src": "until the first publish"
-   },
-   {
-    "name": "IP Address",
-    "entity_category": "diagnostic",
-    "example": "192.168.1.40",
-    "ex_src": "typical: the address on the network (wifi_info)"
-   },
-   {
-    "name": "TLS Key Fingerprint",
-    "entity_category": "diagnostic",
-    "icon": "mdi:certificate",
-    "example": "3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6",
-    "ex_src": "SHA-256 of the public key, 32 colon-separated upper-case bytes (tls.h tls_fp_fmt); unknown until the first key"
-   },
-   {
-    "name": "TLS Certificate Fingerprint",
-    "entity_category": "diagnostic",
-    "icon": "mdi:certificate-outline",
-    "example": "3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6:3F:A2:91:0C:D4:7E:58:B6",
-    "ex_src": "SHA-256 of the certificate, same format; unknown until the first key"
    },
    {
     "name": "Zone 1 End",
@@ -2994,287 +2995,13 @@
     "ex_src": "until the first publish"
    },
    {
-    "name": "R8 Mode",
-    "entity_category": "config",
-    "icon": "mdi:electric-switch",
+    "name": "Zone Active",
+    "icon": "mdi:sprinkler",
     "example": "unknown",
     "ex_src": "until the first publish"
    }
   ],
   "datetime": [
-   {
-    "name": "Zone 1 S1 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 1 S2 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 1 S3 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 1 S1 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 1 S2 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 1 S3 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 2 S1 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 2 S2 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 2 S3 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 2 S1 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 2 S2 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 2 S3 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 3 S1 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 3 S2 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 3 S3 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 3 S1 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 3 S2 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 3 S3 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 4 S1 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 4 S2 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 4 S3 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 4 S1 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 4 S2 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 4 S3 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 5 S1 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 5 S2 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 5 S3 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 5 S1 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 5 S2 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 5 S3 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 6 S1 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 6 S2 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 6 S3 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 6 S1 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 6 S2 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 6 S3 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 7 S1 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 7 S2 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 7 S3 Start",
-    "type": "TIME",
-    "example": "06:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 7 S1 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 7 S2 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
-   {
-    "name": "Zone 7 S3 Every N From",
-    "icon": "mdi:calendar-start",
-    "type": "DATE",
-    "example": "00:00:00",
-    "ex_src": "default"
-   },
    {
     "name": "Quiet From",
     "entity_category": "config",
@@ -3290,6 +3017,279 @@
     "type": "TIME",
     "example": "00:00:00",
     "ex_src": "typical"
+   },
+   {
+    "name": "Zone 1 S1 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 1 S1 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 1 S2 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 1 S2 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 1 S3 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 1 S3 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 2 S1 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 2 S1 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 2 S2 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 2 S2 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 2 S3 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 2 S3 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 3 S1 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 3 S1 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 3 S2 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 3 S2 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 3 S3 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 3 S3 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 4 S1 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 4 S1 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 4 S2 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 4 S2 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 4 S3 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 4 S3 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 5 S1 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 5 S1 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 5 S2 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 5 S2 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 5 S3 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 5 S3 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 6 S1 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 6 S1 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 6 S2 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 6 S2 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 6 S3 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 6 S3 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 7 S1 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 7 S1 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 7 S2 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 7 S2 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 7 S3 Every N From",
+    "icon": "mdi:calendar-start",
+    "type": "DATE",
+    "example": "00:00:00",
+    "ex_src": "default"
+   },
+   {
+    "name": "Zone 7 S3 Start",
+    "type": "TIME",
+    "example": "06:00:00",
+    "ex_src": "default"
    }
   ]
  }

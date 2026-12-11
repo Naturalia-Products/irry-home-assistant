@@ -74,6 +74,13 @@
    "admin": true,
    "opt": true
   },
+  "bkp": {
+   "t": [
+    "number"
+   ],
+   "admin": true,
+   "opt": true
+  },
   "built": {
    "t": [
     "string"
@@ -86,28 +93,28 @@
     "object"
    ],
    "admin": false,
-   "opt": false
+   "opt": true
   },
   "buz.m": {
    "t": [
     "number"
    ],
    "admin": false,
-   "opt": false
+   "opt": true
   },
   "buz.qe": {
    "t": [
     "number"
    ],
    "admin": false,
-   "opt": false
+   "opt": true
   },
   "buz.qs": {
    "t": [
     "number"
    ],
    "admin": false,
-   "opt": false
+   "opt": true
   },
   "cfg": {
    "t": [
@@ -186,117 +193,12 @@
    "admin": false,
    "opt": false
   },
-  "fwu": {
-   "t": [
-    "object"
-   ],
-   "admin": true,
-   "opt": false
-  },
-  "fwu.base": {
+  "git": {
    "t": [
     "string"
    ],
-   "admin": true,
-   "opt": false
-  },
-  "fwu.code": {
-   "t": [
-    "number"
-   ],
-   "admin": true,
-   "opt": false
-  },
-  "fwu.el": {
-   "t": [
-    "number"
-   ],
-   "admin": true,
+   "admin": false,
    "opt": true
-  },
-  "fwu.err": {
-   "t": [
-    "string"
-   ],
-   "admin": true,
-   "opt": false
-  },
-  "fwu.m": {
-   "t": [
-    "number"
-   ],
-   "admin": true,
-   "opt": false
-  },
-  "fwu.ok_auto": {
-   "t": [
-    "boolean"
-   ],
-   "admin": true,
-   "opt": false
-  },
-  "fwu.pc": {
-   "t": [
-    "number"
-   ],
-   "admin": true,
-   "opt": true
-  },
-  "fwu.rej": {
-   "t": [
-    "object"
-   ],
-   "admin": true,
-   "opt": true
-  },
-  "fwu.rej.v": {
-   "t": [
-    "string"
-   ],
-   "admin": true,
-   "opt": true
-  },
-  "fwu.rej.why": {
-   "t": [
-    "string"
-   ],
-   "admin": true,
-   "opt": true
-  },
-  "fwu.src": {
-   "t": [
-    "string"
-   ],
-   "admin": true,
-   "opt": false
-  },
-  "fwu.st": {
-   "t": [
-    "string"
-   ],
-   "admin": true,
-   "opt": false
-  },
-  "fwu.t": {
-   "t": [
-    "number"
-   ],
-   "admin": true,
-   "opt": false
-  },
-  "fwu.url": {
-   "t": [
-    "string"
-   ],
-   "admin": true,
-   "opt": false
-  },
-  "fwu.v": {
-   "t": [
-    "string"
-   ],
-   "admin": true,
-   "opt": false
   },
   "ha": {
    "t": [
@@ -348,9 +250,9 @@
    "admin": false,
    "opt": false
   },
-  "ha.key": {
+  "ha.key_set": {
    "t": [
-    "string"
+    "boolean"
    ],
    "admin": true,
    "opt": true
@@ -425,6 +327,13 @@
    "admin": false,
    "opt": false
   },
+  "hc.inet": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
   "hc.net": {
    "t": [
     "string"
@@ -460,6 +369,69 @@
    "admin": false,
    "opt": false
   },
+  "hw": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "hw.board": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "hw.chip": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "hw.flash_mb": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "hw.id": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "hw.model": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "hw.name": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "hw.psram_mb": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "hw.rev": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
   "lang": {
    "t": [
     "string"
@@ -481,6 +453,335 @@
    "admin": false,
    "opt": false
   },
+  "lim": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.alt": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.alt[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.appw": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.appw[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.aux_off": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.aux_off[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.aux_on": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.aux_on[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.bk": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.bkpw": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.bkpw[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.dur": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.dur[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.etr": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.etr[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.lat": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.lat[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.lbl": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.lon": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.lon[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.man": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.man[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.mpfx": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.n": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.n[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.name": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.pw": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.pw[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.rattr": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.rdur": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.rdur[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.rent": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.scan_s": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.ssid": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.swap_s": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.thr": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.thr[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.wfb_trial_s": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.wind": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.wind[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.wpw": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "lim.wpw[]": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "log": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "log.keep": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "log.n": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "log.persist": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
   "mac": {
    "t": [
     "string"
@@ -494,6 +795,461 @@
    ],
    "admin": false,
    "opt": false
+  },
+  "may": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.bk": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.bk.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.bk.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.clksim": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.clksim.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.clksim.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.devmode": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.devmode.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.devmode.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.devname": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.devname.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.devname.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.fw": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.fw.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.fw.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.lk": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.lk.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.lk.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.logclr": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.logclr.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.logclr.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.logdl": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.logdl.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.msgs": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.msgs.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.netcfg": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.netcfg.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.netcfg.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.otasec": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.otasec.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.otasec.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.show_ap": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "may.show_ap.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "may.show_ap.why": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "may.show_hakey": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "may.show_hakey.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "may.show_hakey.why": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "may.show_wfb": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "may.show_wfb.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "may.show_wfb.why": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "may.show_wifi": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "may.show_wifi.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "may.show_wifi.why": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "may.swap": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.swap.cut": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.swap.drop_ip": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.swap.how": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.swap.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.swap.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.syscfg": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.syscfg.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.syscfg.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.timecfg": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.timecfg.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.timecfg.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.tls": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.tls.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.tls.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.wfb": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.wfb.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.wfb.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "may.wzone": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.wzone.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "may.wzone.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
   },
   "met": {
    "t": [
@@ -914,6 +1670,64 @@
    "admin": false,
    "opt": false
   },
+  "net.chk": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.chk.age": {
+   "t": [
+    "null",
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.chk.bad": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.chk.every": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.chk.gw_ms": {
+   "t": [
+    "null",
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.chk.hold": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.chk.st": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.chk.sv": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
   "net.conn": {
    "t": [
     "boolean"
@@ -949,7 +1763,77 @@
    "admin": false,
    "opt": false
   },
+  "net.inet": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
   "net.ip": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.join": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.join.if": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.join.last": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "net.join.last.age_s": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "net.join.last.rc": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "net.join.last.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "net.join.n": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.join.ph": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "net.join.slot": {
    "t": [
     "string"
    ],
@@ -969,6 +1853,34 @@
    ],
    "admin": true,
    "opt": false
+  },
+  "net.rejoin": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "net.rejoin.age_s": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "net.rejoin.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "net.rejoin.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
   },
   "net.rssi": {
    "t": [
@@ -992,9 +1904,58 @@
    "admin": true,
    "opt": false
   },
+  "net.wfb_sig": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "net.wfb_sig.age_s": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "net.wfb_sig.rssi": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
   "next": {
    "t": [
     "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "ntf": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "ntf.pop": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "ntf.seq": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "ntf.test": {
+   "t": [
+    "boolean"
    ],
    "admin": false,
    "opt": false
@@ -1025,27 +1986,6 @@
     "number"
    ],
    "admin": true,
-   "opt": false
-  },
-  "ota_pv": {
-   "t": [
-    "boolean"
-   ],
-   "admin": false,
-   "opt": false
-  },
-  "ota_pvs": {
-   "t": [
-    "number"
-   ],
-   "admin": false,
-   "opt": false
-  },
-  "ota_rb": {
-   "t": [
-    "string"
-   ],
-   "admin": false,
    "opt": false
   },
   "otan": {
@@ -1112,12 +2052,54 @@
    "admin": false,
    "opt": false
   },
+  "plain": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "plain[]": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
   "proj": {
    "t": [
     "string"
    ],
    "admin": false,
    "opt": false
+  },
+  "pw": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "pw[]": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "pwu": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "pwu[]": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
   },
   "r8": {
    "t": [
@@ -1168,6 +2150,27 @@
    "admin": false,
    "opt": false
   },
+  "sig": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "sig.light": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "sig.sound": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
   "solo": {
    "t": [
     "boolean"
@@ -1210,6 +2213,13 @@
    ],
    "admin": false,
    "opt": true
+  },
+  "time.drift": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
   },
   "time.ep": {
    "t": [
@@ -1352,6 +2362,13 @@
    "admin": false,
    "opt": false
   },
+  "tls.sv": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
   "tof": {
    "t": [
     "number"
@@ -1373,12 +2390,89 @@
    "admin": false,
    "opt": false
   },
+  "trial.go": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "trial.go.confirm": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "trial.go.end_s": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "trial.go.to": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "trial.go.to[]": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
   "trial.kind": {
    "t": [
     "number"
    ],
    "admin": false,
    "opt": false
+  },
+  "trial.last": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "trial.last.id": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "trial.last.kind": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "trial.last.may_force": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "trial.last.sv": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "trial.last.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
   },
   "trial.left": {
    "t": [
@@ -1450,9 +2544,373 @@
    "admin": false,
    "opt": false
   },
+  "uni": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
   "up": {
    "t": [
     "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd.ago": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.may": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.may.chk": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.may.chk.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.may.chk.why": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "upd.per": {
+   "t": [
+    "number"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd.rows[]": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd.rows[].cut": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].el": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].id": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd.rows[].left": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].may": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].may.cfm": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "upd.rows[].may.cfm.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "upd.rows[].may.file": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].may.file.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].may.file.why": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "upd.rows[].may.pol": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].may.pol.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].may.pol.why": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "upd.rows[].may.run": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].may.run.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].may.run.why": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "upd.rows[].may.src": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "upd.rows[].may.src.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": true,
+   "opt": true
+  },
+  "upd.rows[].new": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd.rows[].out": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].out.a": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].out.a.err": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].out.ago": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].out.code": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].out.ok": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].pc": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].pol": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd.rows[].pols": {
+   "t": [
+    "array"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].pols[]": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].pv": {
+   "t": [
+    "boolean"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].skip": {
+   "t": [
+    "object"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].skip.v": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].skip.why": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].src": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "upd.rows[].st": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd.rows[].sv": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd.rows[].url": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].ver": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd.rows[].wait": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.rows[].win": {
+   "t": [
+    "number"
+   ],
+   "admin": false,
+   "opt": true
+  },
+  "upd.st": {
+   "t": [
+    "string"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "upd.sv": {
+   "t": [
+    "string"
    ],
    "admin": false,
    "opt": false
@@ -1496,6 +2954,13 @@
    "t": [
     "null",
     "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "wind.calm": {
+   "t": [
+    "boolean"
    ],
    "admin": false,
    "opt": false
@@ -1628,6 +3093,69 @@
    "admin": false,
    "opt": false
   },
+  "wzone": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "wzone.l": {
+   "t": [
+    "array"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "wzone.l[]": {
+   "t": [
+    "object"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "wzone.l[].ch": {
+   "t": [
+    "array"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "wzone.l[].ch[]": {
+   "t": [
+    "number"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "wzone.l[].id": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "wzone.l[].rx": {
+   "t": [
+    "array"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "wzone.l[].rx[]": {
+   "t": [
+    "number"
+   ],
+   "admin": true,
+   "opt": false
+  },
+  "wzone.z": {
+   "t": [
+    "string"
+   ],
+   "admin": true,
+   "opt": false
+  },
   "z": {
    "t": [
     "array"
@@ -1708,6 +3236,28 @@
   "zp[]": {
    "t": [
     "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "zq": {
+   "t": [
+    "array"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "zq[]": {
+   "t": [
+    "null",
+    "number"
+   ],
+   "admin": false,
+   "opt": false
+  },
+  "zs": {
+   "t": [
+    "string"
    ],
    "admin": false,
    "opt": false

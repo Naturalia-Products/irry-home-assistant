@@ -3,10 +3,37 @@
 // getData[what] is the j of the "get" action; ws[] records the callWS messages.
 const fs = require('fs'),
   path = require('path');
-const FIX = fs.existsSync(path.join(__dirname, 'fixtures'))
-  ? path.join(__dirname, 'fixtures')
-  : path.join(__dirname, '..', '..', 'tests', 'fixtures');
-const ENT = JSON.parse(fs.readFileSync(path.join(FIX, 'entities.json'), 'utf8')).domains;
+// The firmware files the strategy tests read, the one list (build.py --export copies exactly these, ENG-01): the name
+// under test/fixtures/ in the exported repository -> its path from IT7/ in the firmware repository. A directory is
+// copied whole. Kept as JSON between the markers: build.py reads it from here.
+const FIXTURES = /*FIXTURES*/ {
+  "adaptmin.json": "tests/fixtures/adaptmin.json",
+  "codes.json": "tests/fixtures/codes.json",
+  "controls.json": "tests/fixtures/controls.json",
+  "ctl_cases.json": "tests/fixtures/ctl_cases.json",
+  "entities.json": "tests/fixtures/entities.json",
+  "msg_table.json": "src/msg_table.json",
+  "msgval.h": "modules/core/fw/msgval.h",
+  "ov_cases.json": "tests/fixtures/ov_cases.json",
+  "runs_cases.json": "tests/fixtures/runs_cases.json",
+  "status": "tests/fixtures/status",
+  "tzimp.json": "tests/fixtures/tzimp.json"
+} /*END*/;
+// IT7/ of the firmware repository, or null in the exported repository (it has test/fixtures/ and no firmware): the
+// tests that read the device UI sources run only where they are, so nothing outside the exported tree is read.
+const FW = fs.existsSync(path.join(__dirname, 'fixtures')) ? null : path.join(__dirname, '..', '..');
+/**
+ * Path of a firmware file the tests read: test/fixtures/<name> in the exported repository, its source in the firmware
+ * one. name is a key of FIXTURES, or a file under a listed directory ("status/factory.json"); any other name throws, so
+ * a read that the export would not carry fails here first.
+ */
+function fixture(name) {
+  const top = name.split('/')[0],
+    rest = name.slice(top.length);
+  if (!(top in FIXTURES)) throw new Error(`fixture ${name} is not in FIXTURES (test/fake.cjs)`);
+  return FW ? path.join(FW, FIXTURES[top] + rest) : path.join(__dirname, 'fixtures', name);
+}
+const ENT = JSON.parse(fs.readFileSync(fixture('entities.json'), 'utf8')).domains;
 const slug = (s) =>
   s
     .toLowerCase()
@@ -30,7 +57,10 @@ const ATTR = {
   step: 'step',
 };
 // dev / devName / mac / node: identity of the device (fakeMulti merges several); zones: the zones beyond it are left out
-// (their labels kept); noWeather drops the weather sensors.
+// (their labels kept; zones 0, a device with no valve such as Irry Weather, has no zone entity at all); noWeather drops
+// the weather sensors; actions: the ESPHome actions of its node (Irry Weather has only get); only: the entity names
+// (as slugs) the device publishes, the others of the fixture left out (a product with fewer entities than IT7).
+// hass.down: nodes HA has an action for but no connection to (a stale entry): their calls fail as HA fails them.
 function fakeHass({
   prefix = 'network_irry_the_seven_8dee48',
   zones = 7,
@@ -41,14 +71,17 @@ function fakeHass({
   mac = 'aa:bb:cc:8d:ee:48',
   node = 'it7ws_8dee48',
   noWeather = false,
+  actions = ['rapid', 'set_slot', 'get', 'zone'],
+  only = null,
 } = {}) {
   const entities = {},
     states = {};
   for (const [kind, list] of Object.entries(ENT))
     for (const e of list) {
       const zn = /^Zone (\d+) (.*)$/.exec(e.name);
-      if (zn && +zn[1] > zones && zn[2] !== 'Label') continue;
+      if (zn && +zn[1] > zones && (zn[2] !== 'Label' || !zones)) continue;
       if (noWeather && kind === 'sensor' && e.name.startsWith('Weather ')) continue;
+      if (only && !only.includes(slug(e.name))) continue;
       const id = `${domOf(kind, e)}.${prefix}_${slug(e.name)}`,
         attributes = {};
       for (const [k, a] of Object.entries(ATTR)) if (e[k] !== undefined) attributes[a] = e[k];
@@ -58,6 +91,7 @@ function fakeHass({
   const set = (name, state, attributes = {}) => {
     const id = Object.keys(entities).find((i) => entities[i].name === name);
     if (!id && noWeather && name.startsWith('Weather ')) return;
+    if (!id && ((!zones && /^Zone \d/.test(name)) || only)) return;
     if (!id) throw new Error('no entity ' + name);
     states[id] = { entity_id: id, state, attributes: { ...states[id].attributes, ...attributes } };
   };
@@ -113,7 +147,7 @@ function fakeHass({
   set('Weather Pressure', '1013.2', { unit_of_measurement: 'hPa' });
   set('Irrigation Method', 'FAO-56', { options: ['None', 'Hargreaves', 'FAO-56'] });
   set('Firmware Update Status', '3.0.1 available');
-  set('Last Event', 'Rapid S1: 3 zones');
+  set('Last Event', 'irr.rapid_ok s=1 n=3'); // src/msgcore.h msg_pub_tick: code[ ok][ k=v ...]
   set('Next Irrigation', '2026-11-04T05:00:00+00:00');
   set('Zone Active', '-');
   set('Irrigation Reference ET0', '5.0', { unit_of_measurement: 'mm', min: 3, max: 8, step: 0.1 });
@@ -168,10 +202,7 @@ function fakeHass({
     states,
     services: {
       esphome: {
-        [`${node}_rapid`]: {},
-        [`${node}_set_slot`]: {},
-        [`${node}_get`]: {},
-        [`${node}_zone`]: {},
+        ...Object.fromEntries(actions.map((a) => [`${node}_${a}`, {}])),
         other_rapid: {},
       },
     },
@@ -187,6 +218,8 @@ function fakeHass({
       this.ws.push(q);
       if (q.type === 'lovelace/resources') return Promise.resolve(this.resources || []);
       if (q.type === 'history/history_during_period') return Promise.resolve(this.history || {});
+      const dn = (this.down || []).find((p) => q.service && q.service.startsWith(`${p}_`));
+      if (dn) return Promise.reject(new Error(`Failed to execute the action call get on ${dn}: Not connected`));
       const d = q.service_data || {},
         j = this.getData[`${d.what}/${d.arg}`] ?? this.getData[d.what] ?? null;
       return Promise.resolve({ context: {}, response: { j } });
@@ -205,4 +238,4 @@ function fakeMulti(list, common = {}) {
   }
   return h;
 }
-module.exports = { fakeHass, fakeMulti };
+module.exports = { fakeHass, fakeMulti, fixture, FW };

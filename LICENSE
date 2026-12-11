@@ -2,6 +2,11 @@ MIT License
 
 Copyright (c) 2026 Naturalia srl
 
+This licence covers the Home Assistant dashboard strategy of this repository: its source (src/), the built
+file (dist/), its texts (i18n.json), its build script (build.py), its tests (test/) and the blueprint
+(blueprints/). It does not cover test/fixtures/: those files are copied unchanged from the Irry firmware
+repository so that the tests can run against the firmware's own data, and they keep that repository's licence.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

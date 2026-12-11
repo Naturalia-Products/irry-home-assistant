@@ -9,6 +9,10 @@ A ready-made dashboard for the Irry The Seven irrigation controller, plus two ca
   its plant type, shelter from rain and wind and the three slots.
 - **Weather**: the station readings and charts; shown only when the device receives weather data.
 
+The same dashboard serves the **Irry Weather** station: it has no valves, so it gets the Status (without the zones),
+Weather and Settings views, and no Irrigation or Day view. The product is recognised by what the device publishes,
+not by its name, and an Irry The Seven and an Irry Weather can share one dashboard.
+
 The dashboard finds the device by its manufacturer and the entities by their names, so it keeps working when you
 assign an area or rename the device. Texts follow the Home Assistant language (English, Italian, German, French,
 Spanish, Portuguese).
@@ -98,8 +102,11 @@ One automation per device.
 
 `src/irry-the-seven.js` is the source; `python3 build.py` writes `dist/irry-the-seven.js` with the texts it uses
 from `i18n.json`. `node test/test.cjs` checks the generated dashboards against a fake Home Assistant;
-`test/preview.html` (served over http from this folder) shows the two cards.
+`test/preview.html` (served over http from this folder) shows the two cards. `test/fixtures/` holds the firmware
+files the tests read (the firmware's own entity list, status examples and shared test cases), copied from the
+firmware repository: they are not edited here.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE); the files in `test/fixtures/` keep the licence of the firmware repository they come
+from.

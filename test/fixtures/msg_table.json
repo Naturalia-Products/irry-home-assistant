@@ -1,0 +1,1105 @@
+{
+  "msgs": {
+    "sys.save_ko": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "sys.boot": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "rr",
+        "why"
+      ]
+    },
+    "sys.boot_fault": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "rr"
+      ]
+    },
+    "sys.reset_ko": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "sys.wiped": {
+      "lv": "C",
+      "show": "pop",
+      "args": [
+        "how"
+      ]
+    },
+    "sys.text_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "sys.https_ko": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "http.busy": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "port",
+        "n"
+      ]
+    },
+    "sys.board_fault": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "sys.clock_bad": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "sec.login_ok": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "role",
+        "ip"
+      ]
+    },
+    "sec.login_ko": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "ip"
+      ]
+    },
+    "sec.login_unk": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "ip"
+      ]
+    },
+    "sec.lock": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "ip",
+        "s"
+      ]
+    },
+    "sec.logout": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "role"
+      ]
+    },
+    "sec.pwd": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "sec.upwd": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "role"
+      ]
+    },
+    "sec.rec_open": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "how"
+      ]
+    },
+    "sec.rec_end": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "sec.pwd_rec": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "ip"
+      ]
+    },
+    "sec.show": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "what",
+        "ip"
+      ]
+    },
+    "sys.pwd_rec_ko": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "sec.unlock": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "ip"
+      ]
+    },
+    "sec.refused": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "ip",
+        "n"
+      ]
+    },
+    "sec.cert": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "sec.save_ko": {
+      "lv": "A",
+      "show": "log",
+      "args": []
+    },
+    "sec.key_new": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "fp"
+      ]
+    },
+    "net.lost": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "net.fallback": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "min"
+      ]
+    },
+    "net.trial_to": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "net.trial_ko": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "net.trial_cancel": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "net.trial_inet": {
+      "lv": "A",
+      "show": "log",
+      "args": []
+    },
+    "net.trial_ok": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "net.eth_lost": {
+      "lv": "A",
+      "show": "log",
+      "args": []
+    },
+    "net.failover": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "from",
+        "to"
+      ]
+    },
+    "net.inet_lost": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "via",
+        "why"
+      ]
+    },
+    "net.ap_on": {
+      "lv": "A",
+      "show": "log",
+      "args": []
+    },
+    "net.wfb_set": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "net.wfb_del": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "net.swap": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "net.swap_untried": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "net.swap_fix": {
+      "lv": "A",
+      "show": "log",
+      "args": []
+    },
+    "net.swap_save_ko": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "net.profile_ko": {
+      "lv": "C",
+      "show": "pop",
+      "args": [
+        "con",
+        "why"
+      ]
+    },
+    "net.try": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "if",
+        "slot"
+      ]
+    },
+    "net.try_ko": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "if",
+        "slot",
+        "why",
+        "rc"
+      ]
+    },
+    "net.try_rep": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "if",
+        "slot",
+        "why",
+        "n"
+      ]
+    },
+    "net.up": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "if",
+        "slot",
+        "how"
+      ]
+    },
+    "net.link": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "if",
+        "up"
+      ]
+    },
+    "net.addr_ko": {
+      "lv": "A",
+      "show": "card",
+      "args": [
+        "if",
+        "why"
+      ]
+    },
+    "net.back": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "to"
+      ]
+    },
+    "net.ap_why": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "net.ap_off": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "net.back_ok": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "net.back_ko": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "net.addr_lease": {
+      "lv": "A",
+      "show": "pop",
+      "args": [
+        "old",
+        "new"
+      ]
+    },
+    "setup.wzone": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "z"
+      ],
+      "at": {
+        "z": "wz"
+      }
+    },
+    "setup.wzone_ko": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "r"
+      ],
+      "at": {
+        "z": "wz",
+        "r": "wz"
+      }
+    },
+    "met.rain_old": {
+      "lv": "A",
+      "show": "log",
+      "args": []
+    },
+    "met.rain_bad": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "met.rain_unit": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "met.wind_old": {
+      "lv": "A",
+      "show": "log",
+      "args": []
+    },
+    "met.method_invalid": {
+      "lv": "A",
+      "show": "log",
+      "args": []
+    },
+    "met.prefix_invalid": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "met.rain_invalid": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "met.wxp_changed": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "v",
+        "how"
+      ]
+    },
+    "met.over": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "what"
+      ]
+    },
+    "eco.batt": {
+      "lv": "A",
+      "show": "log",
+      "args": []
+    },
+    "eco.ip": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "ip",
+        "why"
+      ]
+    },
+    "ha.lost": {
+      "lv": "A",
+      "show": "log",
+      "args": []
+    },
+    "ha.buzzer_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "ha.etr_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "ha.calib_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "fw.available": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "v"
+      ]
+    },
+    "fw.installed": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "v"
+      ]
+    },
+    "fw.unpublished": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "fw.check_error": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "err",
+        "http"
+      ]
+    },
+    "fw.error": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "err",
+        "http"
+      ]
+    },
+    "fw.rejected": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "v",
+        "why"
+      ]
+    },
+    "fw.rollback": {
+      "lv": "C",
+      "show": "pop",
+      "args": [
+        "v"
+      ]
+    },
+    "fw.refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "ip",
+        "e"
+      ]
+    },
+    "fw.unsigned": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "ip"
+      ]
+    },
+    "fw.check_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "fw.mode_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "fw.install_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "bk.made": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "bk.restored": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "bk.refused": {
+      "lv": "C",
+      "show": "pop",
+      "args": [
+        "k",
+        "it"
+      ]
+    },
+    "bk.part": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "bk.giveup": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "bk.skip": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "n",
+        "sec"
+      ]
+    },
+    "bk.omit": {
+      "lv": "A",
+      "show": "pop",
+      "args": [
+        "k",
+        "it"
+      ]
+    },
+    "ntf.test": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "log.cleared": {
+      "lv": "I",
+      "show": "log",
+      "args": []
+    },
+    "log.no_part": {
+      "lv": "A",
+      "show": "card",
+      "args": []
+    },
+    "log.dropped": {
+      "lv": "A",
+      "show": "card",
+      "args": [
+        "n"
+      ]
+    },
+    "log.fmt": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "v"
+      ]
+    },
+    "sys.devmode": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "on",
+        "ip"
+      ]
+    },
+    "irr.zone_open": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "z",
+        "src"
+      ]
+    },
+    "irr.zone_done": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "z",
+        "min"
+      ]
+    },
+    "irr.zone_stop": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "z",
+        "min"
+      ]
+    },
+    "irr.close_all": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "z",
+        "min"
+      ]
+    },
+    "irr.pause_closed": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "z",
+        "min"
+      ]
+    },
+    "irr.limit_closed": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "min"
+      ]
+    },
+    "irr.rain_closed": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "min"
+      ]
+    },
+    "irr.wind_closed": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "min"
+      ]
+    },
+    "irr.ota_closed": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "min"
+      ]
+    },
+    "irr.interrupted": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "min"
+      ]
+    },
+    "irr.skip_pause": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "z",
+        "s"
+      ]
+    },
+    "irr.skip_rain": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "s"
+      ]
+    },
+    "irr.skip_full": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "s"
+      ]
+    },
+    "irr.skip_wind": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "s"
+      ]
+    },
+    "irr.skip_jump": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "s"
+      ]
+    },
+    "irr.wait_line": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "s"
+      ]
+    },
+    "irr.manual_full": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z"
+      ]
+    },
+    "irr.slot_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "s",
+        "f",
+        "why"
+      ]
+    },
+    "irr.rapid_ok": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "s",
+        "n"
+      ]
+    },
+    "irr.rapid_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "s",
+        "why"
+      ]
+    },
+    "irr.set_slot": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "z",
+        "s"
+      ]
+    },
+    "irr.set_slot_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "s",
+        "why"
+      ]
+    },
+    "irr.zone_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "z",
+        "why"
+      ]
+    },
+    "irr.aux_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "irr.wind_ignore_refused": {
+      "lv": "A",
+      "show": "log",
+      "args": [
+        "why"
+      ]
+    },
+    "irr.never_runs": {
+      "lv": "C",
+      "show": "pop",
+      "args": [
+        "z",
+        "s",
+        "why"
+      ]
+    },
+    "irr.overlap": {
+      "lv": "C",
+      "show": "pop",
+      "args": []
+    },
+    "irr.daily": {
+      "lv": "I",
+      "show": "log",
+      "args": [
+        "runs",
+        "min",
+        "skips"
+      ]
+    }
+  },
+  "ntfs": {
+    "sys.save_ko": {
+      "cat": "sys",
+      "lv": "C",
+      "cond": false
+    },
+    "sys.boot_fault": {
+      "cat": "sys",
+      "lv": "A",
+      "cond": false
+    },
+    "sys.reset_ko": {
+      "cat": "sec",
+      "lv": "C",
+      "cond": false
+    },
+    "sys.wiped": {
+      "cat": "sec",
+      "lv": "C",
+      "cond": false
+    },
+    "sys.https_ko": {
+      "cat": "sys",
+      "lv": "C",
+      "cond": true
+    },
+    "sys.board_fault": {
+      "cat": "sys",
+      "lv": "C",
+      "cond": false
+    },
+    "sys.clock_bad": {
+      "cat": "sys",
+      "lv": "C",
+      "cond": true
+    },
+    "sec.lock": {
+      "cat": "sec",
+      "lv": "A",
+      "cond": false
+    },
+    "sec.pwd_rec": {
+      "cat": "sec",
+      "lv": "A",
+      "cond": false
+    },
+    "sys.pwd_rec_ko": {
+      "cat": "sec",
+      "lv": "C",
+      "cond": false
+    },
+    "sec.key_new": {
+      "cat": "sec",
+      "lv": "A",
+      "cond": false
+    },
+    "net.lost": {
+      "cat": "net",
+      "lv": "C",
+      "cond": true
+    },
+    "net.eth_lost": {
+      "cat": "net",
+      "lv": "A",
+      "cond": true
+    },
+    "net.inet_lost": {
+      "cat": "net",
+      "lv": "A",
+      "cond": true
+    },
+    "net.failover": {
+      "cat": "net",
+      "lv": "A",
+      "cond": false
+    },
+    "net.ap_on": {
+      "cat": "net",
+      "lv": "A",
+      "cond": true
+    },
+    "net.profile_ko": {
+      "cat": "net",
+      "lv": "C",
+      "cond": false
+    },
+    "net.fallback": {
+      "cat": "net",
+      "lv": "I",
+      "cond": true
+    },
+    "met.rain_old": {
+      "cat": "met",
+      "lv": "A",
+      "cond": true
+    },
+    "met.rain_bad": {
+      "cat": "met",
+      "lv": "C",
+      "cond": true
+    },
+    "met.rain_unit": {
+      "cat": "met",
+      "lv": "C",
+      "cond": true
+    },
+    "met.wind_old": {
+      "cat": "met",
+      "lv": "A",
+      "cond": true
+    },
+    "met.over": {
+      "cat": "met",
+      "lv": "A",
+      "cond": false
+    },
+    "eco.batt": {
+      "cat": "met",
+      "lv": "A",
+      "cond": true
+    },
+    "ha.lost": {
+      "cat": "ha",
+      "lv": "A",
+      "cond": true
+    },
+    "fw.available": {
+      "cat": "sys",
+      "lv": "I",
+      "cond": false
+    },
+    "fw.installed": {
+      "cat": "sys",
+      "lv": "I",
+      "cond": false
+    },
+    "fw.error": {
+      "cat": "sys",
+      "lv": "A",
+      "cond": false
+    },
+    "fw.rejected": {
+      "cat": "sys",
+      "lv": "A",
+      "cond": false
+    },
+    "fw.rollback": {
+      "cat": "sys",
+      "lv": "C",
+      "cond": false
+    },
+    "fw.refused": {
+      "cat": "sec",
+      "lv": "A",
+      "cond": false
+    },
+    "fw.unsigned": {
+      "cat": "sec",
+      "lv": "A",
+      "cond": false
+    },
+    "bk.refused": {
+      "cat": "sys",
+      "lv": "C",
+      "cond": false
+    },
+    "bk.part": {
+      "cat": "sys",
+      "lv": "C",
+      "cond": false
+    },
+    "bk.giveup": {
+      "cat": "sys",
+      "lv": "C",
+      "cond": false
+    },
+    "ntf.test": {
+      "cat": "sys",
+      "lv": "I",
+      "cond": false
+    },
+    "sys.devmode": {
+      "cat": "sec",
+      "lv": "A",
+      "cond": false
+    },
+    "irr.never_runs": {
+      "cat": "irr",
+      "lv": "C",
+      "cond": true
+    },
+    "irr.overlap": {
+      "cat": "irr",
+      "lv": "C",
+      "cond": true
+    },
+    "irr.limit_closed": {
+      "cat": "irr",
+      "lv": "A",
+      "cond": false
+    },
+    "irr.interrupted": {
+      "cat": "irr",
+      "lv": "A",
+      "cond": false
+    },
+    "irr.skip_full": {
+      "cat": "irr",
+      "lv": "A",
+      "cond": false
+    },
+    "irr.skip_jump": {
+      "cat": "irr",
+      "lv": "A",
+      "cond": false
+    },
+    "irr.daily": {
+      "cat": "irr",
+      "lv": "I",
+      "cond": false
+    }
+  }
+}

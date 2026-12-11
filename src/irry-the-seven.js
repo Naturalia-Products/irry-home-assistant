@@ -13,9 +13,16 @@
 // Units: the device "Units" select (Auto = from the time zone), as in the device UI; HA sensor values
 // are converted from whatever unit HA shows them in. Graphs keep the HA unit.
 
-const IRRY_VERSION = '0.7.0';
+const IRRY_VERSION = '0.8.0';
 const I18N = /*I18N*/ {}; /*END*/
 
+// Minutes of the civil day (24 h of 60 min, a definition: the firmware's IT7 timeval.h MIN_PER_DAY): slot times and
+// the day bar wrap at it. The strategy runs in Home Assistant and cannot read the firmware's headers.
+// Minutes of an hour and seconds of a minute (definitions, the firmware's timeval.h MIN_PER_H and S_PER_MIN): the
+// history gives durations in seconds, the day bar is in minutes and its range snaps to whole hours.
+const MIN_PER_H = 60;
+const S_PER_MIN = 60;
+const MIN_PER_DAY = 24 * MIN_PER_H;
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const MODES = ['week', 'even', 'odd', 'every']; // order of the "Days Mode" select options
 const BAD = ['unknown', 'unavailable', ''];
@@ -199,7 +206,9 @@ function index(hass, dev) {
   return (per[dev.id] = { E });
 }
 
-// Imperial where the US customary system is in daily use (same rule as the device UI).
+// Imperial where the US customary system is in daily use, for Units = Auto. A copy of the firmware rule
+// (tz_imperial, src/statuscore.h; /irr/status "uni"): the strategy has no entity with the resolved system, so
+// the copy stays until the firmware publishes one. Kept equal by a parity test on shared time zone cases.
 const IMPZ =
   /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Juneau|Sitka|Nome|Yakutat|Metlakatla|Adak|Boise|Detroit|Menominee|Indiana\/|Kentucky\/|North_Dakota\/)|Pacific\/Honolulu|US\/|Africa\/Monrovia|Asia\/(Yangon|Rangoon))/;
 
@@ -293,10 +302,10 @@ function devTz(hass, st) {
 const tzOf = (x) => (x && x.dev ? x.tz : devTz(x));
 
 // ESPHome names a device action "<node name, - as _>_<action>" (build_service_name of the HA esphome integration),
-// while the HA device keeps the friendly name. The node of each Irry device (a prefix with the rapid and set_slot
-// actions) is found by, in order: the host of its web UI in configuration_url ("http://it7ws-8dee48.local"), its
-// registry name when it is a node name, the MAC suffix of the default node name, and last by exclusion (one device
-// and one node left). Still ambiguous: no action, never the action of another device.
+// while the HA device keeps the friendly name. The node of each Irry device (a prefix with the get action, the one
+// every Irry product has: Irry Weather has no rapid nor set_slot) is found by, in order: the host of its web UI in
+// configuration_url ("http://it7ws-8dee48.local"), its registry name when it is a node name, the MAC suffix of the
+// default node name, and last by exclusion (one device and one node left). Still ambiguous: no action, never the action of another device.
 const NODES = new WeakMap();
 function nodeOf(hass, dev) {
   const sv = (hass.services && hass.services.esphome) || {},
@@ -308,14 +317,9 @@ function nodeOf(hass, dev) {
   return map[dev.id] || null;
 }
 function assignNodes(hass) {
-  const sv = Object.keys((hass.services && hass.services.esphome) || {}),
-    has = new Set(sv);
-  const free = new Set(
-    sv
-      .filter((s) => s.endsWith('_rapid'))
-      .map((s) => s.slice(0, -6))
-      .filter((p) => has.has(`${p}_set_slot`)),
-  );
+  const sv = Object.keys((hass.services && hass.services.esphome) || {});
+  const GET = '_get'; // action suffix of the get action (packages/common.yaml)
+  const free = new Set(sv.filter((s) => s.endsWith(GET)).map((s) => s.slice(0, -GET.length)));
   const asNode = (s) =>
     /^[a-z0-9][a-z0-9-]*$/.test(s || '') && !/^\d+(-\d+)*$/.test(s) ? s.replace(/-/g, '_') : null;
   const rules = [
@@ -458,7 +462,7 @@ const dateText = (l, y, mo, d) =>
   dtf(l, { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(+y, mo - 1, +d));
 // Same helpers as the device UI: minutes -> HH:MM, a duration in minutes, an age in seconds.
 const hm = (x) => {
-  x = ((x % 1440) + 1440) % 1440;
+  x = ((x % MIN_PER_DAY) + MIN_PER_DAY) % MIN_PER_DAY;
   return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`;
 };
 const fmin = (t, x) =>
@@ -547,23 +551,23 @@ function devToday(x, now = new Date()) {
 // Windows of day dn with two or more zones open: { a, b, zs } (minutes a..b, zone indexes); the tail after midnight
 // counts on the next day; two slots of the same zone do not count.
 function ovDay(Z, dn) {
-  const a = new Uint8Array(1440);
+  const a = new Uint8Array(MIN_PER_DAY);
   Z.forEach((zn, z) =>
     zn.s.forEach((s) => {
       if (!s.e || !s.d) return;
-      if (runs(s, dn)) for (let x = s.t; x < Math.min(s.t + s.d, 1440); x++) a[x] |= 1 << z;
-      if (s.t + s.d > 1440 && runs(s, dn - 1))
-        for (let x = 0; x < s.t + s.d - 1440; x++) a[x] |= 1 << z;
+      if (runs(s, dn)) for (let x = s.t; x < Math.min(s.t + s.d, MIN_PER_DAY); x++) a[x] |= 1 << z;
+      if (s.t + s.d > MIN_PER_DAY && runs(s, dn - 1))
+        for (let x = 0; x < s.t + s.d - MIN_PER_DAY; x++) a[x] |= 1 << z;
     }),
   );
   return ovWin(a);
 }
 // Overlap windows of the bars as drawn (history and today's adapted plan).
 function ovBars(rows) {
-  const a = new Uint8Array(1440);
+  const a = new Uint8Array(MIN_PER_DAY);
   rows.forEach((r) =>
     r.bars.forEach((b) => {
-      for (let x = Math.round(b.a); x < Math.min(Math.round(b.b), 1440); x++) a[x] |= 1 << r.zi;
+      for (let x = Math.round(b.a); x < Math.min(Math.round(b.b), MIN_PER_DAY); x++) a[x] |= 1 << r.zi;
     }),
   );
   return ovWin(a);
@@ -571,14 +575,14 @@ function ovBars(rows) {
 // Windows of a minute mask (bit z = zone index z open) with two or more zones open.
 function ovWin(a) {
   const w = [];
-  for (let x = 0; x < 1440;) {
+  for (let x = 0; x < MIN_PER_DAY;) {
     const b0 = a[x];
     if (!(b0 & (b0 - 1))) {
       x++;
       continue;
     }
     let y = x;
-    while (y < 1440 && a[y] === b0) y++;
+    while (y < MIN_PER_DAY && a[y] === b0) y++;
     w.push({ a: x, b: y, zs: [0, 1, 2, 3, 4, 5, 6, 7].filter((z) => (b0 >> z) & 1) });
     x = y;
   }
@@ -612,10 +616,10 @@ const HOUT = [
 // the day before (null: not loaded or in the future), fz = today's factor (%) of each zone or null (durations as programmed).
 // Overlaps: ov = windows of the bars as drawn (past days and today); on later days the factor is not known yet, so ov
 // comes from the programmed durations and pos is set (possible overlaps); ovp = today's windows with the programmed durations. Bars { a, b, c (1-3 slot, 0 by hand), tl (tail), past, h (history) },
-// list items { a, b, zi, k (slot index) | h (history row), tl }, overlap windows, nm = minute of now (-1 future, 1440 past).
+// list items { a, b, zi, k (slot index) | h (history row), tl }, overlap windows, nm = minute of now (-1 future, MIN_PER_DAY past).
 function dayModel(Z, g, td, hr, hy, fz = []) {
   const dn = td.dn + g,
-    nm = g < 0 ? 1440 : g ? -1 : td.m,
+    nm = g < 0 ? MIN_PER_DAY : g ? -1 : td.m,
     real = !!hr,
     list = [];
   const col = (x) => (x[3] >= 1 && x[3] <= 3 ? x[3] : 0);
@@ -636,12 +640,12 @@ function dayModel(Z, g, td, hr, hy, fz = []) {
           list.push({ a: x[0], b: x[0], zi, h: x });
           return;
         }
-        const e = Math.min(x[0] + x[1] / 60, 1440);
+        const e = Math.min(x[0] + x[1] / S_PER_MIN, MIN_PER_DAY);
         bar(x[0], e, col(x), 0, 1);
         list.push({ a: x[0], b: e, zi, h: x });
       });
       (hy || []).forEach((x) => {
-        const e = x[0] + x[1] / 60 - 1440;
+        const e = x[0] + x[1] / S_PER_MIN - MIN_PER_DAY;
         if (x[2] !== zn.z || hsk(x[4]) || e <= 0) return;
         bar(0, e, col(x), 1, 1);
         list.push({ a: 0, b: e, zi, h: x, tl: 1 });
@@ -661,8 +665,8 @@ function dayModel(Z, g, td, hr, hy, fz = []) {
           bar(a, b, k + 1, tl);
           list.push({ a, b, zi, k, tl });
         };
-        if (runs(s, dn)) add(s.t, Math.min(s.t + s.d, 1440), 0);
-        if (runs(s, dn - 1) && s.t + s.d > 1440) add(0, s.t + s.d - 1440, 1);
+        if (runs(s, dn)) add(s.t, Math.min(s.t + s.d, MIN_PER_DAY), 0);
+        if (runs(s, dn - 1) && s.t + s.d > MIN_PER_DAY) add(0, s.t + s.d - MIN_PER_DAY, 1);
       });
     return { zi, z: zn.z, bars };
   });
@@ -703,21 +707,17 @@ async function irryGet(h, m, what, arg) {
   const x = (r && (r.response || r)) || {};
   return x.j;
 }
-// Codes the actions answer alone at the end of error_message (rapid / set_slot limit; zone: zone, ota_pv, open_limit).
-const ECODE = {
-  limit: K('e_limit'),
-  open_limit: K('e_open_limit'),
-  ota_pv: K('e_ota_pv'),
-  zone: K('e_zone'),
-};
 // Firmware error text ("limit mon 2026-11-02 06:00-06:10 1,2,3,4", or a code) in the user language.
+// The actions (rapid, set_slot, zone) answer a refusal with its code alone at the end of error_message, the same
+// codes as their HTTP routes: worded as the device page words them (emsg of the device UI): the text e_<code> when
+// the device has one (build.py inlines every e_ text), else the generic error around the message.
 function errText(m, t, l, e) {
   const msg = String((e && (e.message || e.error)) || e);
   const g = msg.match(/limit (\w{3})(?: (\d{4})-(\d\d)-(\d\d))? (\d\d:\d\d)-(\d\d:\d\d) ([\d,]+)/);
   // HA wraps the device error_message: "Failed to execute the action call <name> on <device>: <message>".
   if (!g) {
-    const k = msg.match(/(?:^|: )(limit|open_limit|ota_pv|zone)$/);
-    return k ? t(ECODE[k[1]]) : t('e_generic', { err: msg });
+    const k = msg.match(/(?:^|: )([a-z][a-z0-9_]*)$/);
+    return k && I18N.en[`e_${k[1]}`] != null ? t(`e_${k[1]}`) : t('e_generic', { err: msg });
   }
   const when = g[2] ? dateText(l, g[2], g[3], g[4]) : dayNames(l)[DAYS.indexOf(g[1])];
   const zs = g[7].split(',').filter((z) => m.zones.includes(+z));
@@ -797,9 +797,72 @@ function probText(m, t, l, p) {
   }
   return p;
 }
-// Last Event: the firmware writes the zone events in the device language, the HA action results in English.
+// Last Event: the firmware writes codes, never sentences; the words are composed here, in the language of the
+// HA user.
+const EV_RUN = /^Run Z(\d): (\d+) min$/,
+  EV_END = /^Run Z(\d) end$/;
+// Firmware with the message catalogue: "<code>[ ok][ k=v ...]" (src/msgcore.h msg_pub_tick), worded with the
+// device's own texts: msg_<code> ("." as "_"), msg_<code>_ok for the return of a condition. A word argument is
+// shown through mw_<argument>_<word> when that text exists, an error code (EV_ERR_ARGS) through errText, else
+// as it came. build.py inlines every msg_* and mw_* text (EV_KEYS).
+const EV_MSG = /^([a-z]+\.[a-z0-9_]+)( ok)?((?: [a-z0-9_]+=\S*)*)$/,
+  EV_ERR_ARGS = ['e', 'why'];
+// A word argument through its device text mw_<argument>_<word> (the device page's msgArg, 13_markup.js), else as
+// it came: the one rule of the Last Event arguments and of the Firmware Update Status error code.
+const mwArg = (t, k, v) => (I18N.en[`mw_${k}_${v}`] != null ? t(`mw_${k}_${v}`) : v);
+function msgText(m, t, l, s) {
+  const g = s.match(EV_MSG),
+    key = g && `msg_${g[1].replace(/\./g, '_')}${g[2] ? '_ok' : ''}`;
+  if (!g || I18N.en[key] == null) return null;
+  const a = {};
+  for (const kv of g[3].split(' ').filter(Boolean)) {
+    const i = kv.indexOf('='),
+      k = kv.slice(0, i),
+      v = kv.slice(i + 1);
+    a[k] =
+      I18N.en[`mw_${k}_${v}`] == null && EV_ERR_ARGS.includes(k) && /[a-z]/.test(v)
+        ? errText(m, t, l, v)
+        : mwArg(t, k, v);
+  }
+  return t(key, a);
+}
+// A message the firmware marked critical (the argument crit=1 at the end of the line, nat_msg.h MSG_HA_CRIT) is
+// also a persistent notification of HA: only the flag is read, no list of codes here. One notification per
+// device and code (a repeat replaces it); the line and its time are remembered in the browser, so a page that is
+// opened again does not bring back a notification the user dismissed.
+const EV_CRIT = /(?:^| )crit=1$/,
+  CRIT_KEY = 'irry.crit.',
+  CRIT_SEEN = new Map();
+function critNotify(h, m, t, l) {
+  const s = m && m.so('last_event'),
+    id = m && m.E('last_event');
+  if (!s || !h.callService || !EV_CRIT.test(s.state)) return;
+  const key = `${s.state}|${s.last_changed || s.last_updated || ''}`;
+  if (CRIT_SEEN.get(id) === key) return;
+  CRIT_SEEN.set(id, key);
+  try {
+    if (localStorage.getItem(CRIT_KEY + id) === key) return;
+    localStorage.setItem(CRIT_KEY + id, key);
+  } catch (e) {
+    /* private mode: once per page load */
+  }
+  Promise.resolve(
+    h.callService('persistent_notification', 'create', {
+      title: devName(m.dev),
+      message: eventText(m, t, l, s.state),
+      notification_id: `irry_${id}_${s.state.split(' ')[0]}`.replace(/[^a-z0-9_]/g, '_'),
+    }),
+  ).catch(() => {});
+}
+// Before the catalogue the firmware wrote short codes ("Run Z6: 10 min", "Run Z6 end", the HA action results):
+// still worded here, for a device not updated yet and for the Last Event history of the last 48 h.
 function eventText(m, t, l, s) {
-  let g = s.match(/^Rapid S(\d)(?:: (\d+) zones| refused: (.*))$/);
+  const x = msgText(m, t, l, s);
+  if (x != null) return x;
+  let g = s.match(EV_RUN);
+  if (g) return t('x_ev_run', { zone: m.label(+g[1]), min: +g[2] });
+  if ((g = s.match(EV_END))) return t('x_ev_end', { zone: m.label(+g[1]) });
+  g = s.match(/^Rapid S(\d)(?:: (\d+) zones| refused: (.*))$/);
   if (g)
     return g[3] != null
       ? `${t('r')} · ${t('slot')} ${g[1]}: ${errText(m, t, l, g[3])}`
@@ -812,11 +875,20 @@ function eventText(m, t, l, s) {
   return s;
 }
 // Firmware Update Status in words.
+const FW_ERR = /^error: (\S+)(?: \d+)?(.*)$/;
 function fwText(t, s) {
   let g = s.match(/^(\S+) available( \(manual\))?$/);
   if (g) return t(g[2] ? K('fwn_avm') : K('fwn_av'), { ver: g[1] });
   if ((g = s.match(/^(\S+) rejected$/))) return t('fwn_rej_rb', { ver: g[1] });
-  if ((g = s.match(/^error: (.*)$/))) return t('fw_err', { err: g[1] });
+  // "error: <code>[ <http status>]" (fwu.h fw_publish). A failure of a check or install: the code in the device's
+  // words under fw_err, as the update card and the log show the err argument of fw.error / fw.check_error
+  // (mw_err_<code>); the HTTP status is not shown there either. A refusal of the Install button (fw_install keeps its
+  // code, e.g. fw_window): the refusal's own text alone, from controls.json as on the Firmware Install row (ctlWhy).
+  // A code with no text stays as it came, as on the device page.
+  if ((g = s.match(FW_ERR)))
+    return I18N.en[`mw_err_${g[1]}`] == null && (CTLW.fwinst || {})[g[1]]
+      ? ctlWhy(t, 'fwinst', g[1])
+      : t('fw_err', { err: mwArg(t, 'err', g[1]) + g[2] });
   return (
     {
       'up to date': t('fwn_ok'),
@@ -1212,7 +1284,7 @@ function statusView(m, t) {
           { k: 'irrigation_et0_yesterday', name: t('m_et0y'), dash_by: METHOD_OFF },
         ]),
       ]),
-      section([heading(t('zones'), 'mdi:map-marker-radius'), zt]),
+      zt && section([heading(t('zones'), 'mdi:map-marker-radius'), zt]), // no valve: no Zones section
       E('last_event') &&
         section([
           heading(t('x_log'), 'mdi:history'),
@@ -1803,18 +1875,22 @@ class IrrySettingsStrategy extends HTMLElement {
     return IrryViewStrategy.view('settings', c, h);
   }
 }
-// The views of one device; Weather only when that device has weather data.
+// The views of one device; Irrigation and Day only when it has valves (Zone N Manual entities: Irry Weather publishes
+// none), Weather only when it has weather data.
 async function boardViews(m, t, config, hass) {
   const views = [
     { title: t('st'), path: 'status', icon: 'mdi:sprinkler-variant', ...statusView(m, t) },
-    {
-      title: t('x_irrigation'),
-      path: 'irrigation',
-      icon: 'mdi:calendar-clock',
-      ...irrigationView(m, t),
-    },
-    { title: t('g'), path: 'day', icon: 'mdi:calendar-today', ...dayView(m, t) },
   ];
+  if (m.zones.length)
+    views.push(
+      {
+        title: t('x_irrigation'),
+        path: 'irrigation',
+        icon: 'mdi:calendar-clock',
+        ...irrigationView(m, t),
+      },
+      { title: t('g'), path: 'day', icon: 'mdi:calendar-today', ...dayView(m, t) },
+    );
   if (m.E('weather_temperature') || m.E('weather_wind_speed')) {
     await hacsReady(hass);
     views.push({
@@ -2057,6 +2133,7 @@ class IrryCard extends HTMLElement {
     this._l = lang(h, this._c);
     this._m = irryModel(h, this._c.device, this._l);
     this._t = tr(this._l);
+    critNotify(h, this._m, this._t, this._l);
     if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
     if (this.busy()) return; // keep what the user is editing
     // Same states, registries, language and theme as the last signature: nothing to do. A change of the card's own
@@ -2755,14 +2832,13 @@ class IrryEditCard extends IrryCard {
   // Wires the controls of fields(): writes into this.val(key), then this.changed(key, repaint).
   wire() {
     const r = this.shadowRoot;
-    // Step limits from the firmware's slot number entities (min/max attributes, D-91); the constants only
-    // while those are not loaded.
-    const LIM = { duration: [0, 180], every_n: [2, 31] },
-      ENT = { duration: 'duration', every_n: 'every_n_days' },
+    // Step limits from the firmware's slot number entities (min/max attributes, D-91): no copy of the numbers
+    // here. While the attributes are not loaded the steps do nothing.
+    const ENT = { duration: 'duration', every_n: 'every_n_days' },
       lim = (f) => {
         const s = this._m && this._m.so(`zone_1_s1_${ENT[f]}`),
           a = s && s.attributes;
-        return a && isFinite(a.min) && isFinite(a.max) ? [+a.min, +a.max] : LIM[f];
+        return a && isFinite(a.min) && isFinite(a.max) ? [+a.min, +a.max] : null;
       };
     r.querySelectorAll('input[data-f], select[data-f]').forEach((el) => {
       el.addEventListener('change', () => {
@@ -2776,7 +2852,9 @@ class IrryEditCard extends IrryCard {
       el.addEventListener('click', () => {
         const v = this.val(el.dataset.k),
           f = el.dataset.f,
-          [lo, hi] = lim(f);
+          lh = lim(f);
+        if (!lh) return;
+        const [lo, hi] = lh;
         v[f] = Math.min(hi, Math.max(lo, (+v[f] || 0) + +el.dataset.d));
         this.changed(el.dataset.k, true);
       }),
@@ -3250,10 +3328,10 @@ const dcol = (c) => (c ? `var(--c${c})` : 'var(--secondary-text-color)');
 // Timeline range in minutes: first start - 1 h to last end + 1 h on whole hours (at least 4 h), or the whole day.
 function dayRange(bars, full) {
   let lo = 0,
-    hi = 1440;
+    hi = MIN_PER_DAY;
   if (!full && bars.length) {
-    lo = Math.max(0, Math.floor((Math.min(...bars.map((b) => b.a)) - 60) / 60) * 60);
-    hi = Math.min(1440, Math.ceil((Math.max(...bars.map((b) => b.b)) + 60) / 60) * 60);
+    lo = Math.max(0, Math.floor((Math.min(...bars.map((b) => b.a)) - MIN_PER_H) / MIN_PER_H) * MIN_PER_H);
+    hi = Math.min(MIN_PER_DAY, Math.ceil((Math.max(...bars.map((b) => b.b)) + MIN_PER_H) / MIN_PER_H) * MIN_PER_H);
     if (hi - lo < 240) {
       const c = Math.round((lo + hi) / 120) * 60;
       lo = Math.max(0, Math.min(c - 120, 1200));
@@ -3320,7 +3398,7 @@ class IrryDayCard extends IrryGetCard {
       over = (n) => mo != null && n > mo;
     const all = D.rows.flatMap((x) => x.bars).filter((b) => b.b > b.a),
       [lo, hi] = dayRange(all, this._full);
-    const zoomed = lo > 0 || hi < 1440,
+    const zoomed = lo > 0 || hi < MIN_PER_DAY,
       sp = hi - lo,
       P = (x) => ((Math.min(hi, Math.max(lo, x)) - lo) / sp) * 100;
     const stp = [60, 120, 180, 240, 360].find((v) => sp / v <= 8) || 360;
@@ -3358,7 +3436,7 @@ class IrryDayCard extends IrryGetCard {
     const ax = ticks
       .map(
         (x) =>
-          `<span${x >= hi ? ' class="e"' : ''} style="left:${P(x)}%">${zoomed ? (x === 1440 ? '24:00' : hm(x)) : x / 60}</span>`,
+          `<span${x >= hi ? ' class="e"' : ''} style="left:${P(x)}%">${zoomed ? (x === MIN_PER_DAY ? '24:00' : hm(x)) : x / 60}</span>`,
       )
       .join('');
     const hsrc = (x) => (x[3] >= 1 && x[3] <= 3 ? `S${x[3]}` : x[3] === 4 ? t('h_web') : 'HA');
@@ -3508,8 +3586,8 @@ class IrryDayCard extends IrryGetCard {
 }
 
 // Last events of the device: the Last Event changes of the last 48 h from the HA history, in the user language.
-// Events of the last 48 h as rows. The zone events of the firmware ("Zone 6 avviata per 10 min", "Zone 6 terminata",
-// always in Italian, zone by number) make one row per irrigation; the history rows of the day (get hist) add the slot
+// Events of the last 48 h as rows. The zone events of the firmware ("Run Z6: 10 min", "Run Z6 end":
+// codes, zone by number) make one row per irrigation; the history rows of the day (get hist) add the slot
 // and the outcome, and the irrigations with no event (skipped by rain or wind). Consecutive slot writes make one row.
 // ev = [{ s, at }] oldest first, H = { dn: history rows }; returns [{ k, dn, tm, txt }] newest first.
 function evModel(m, t, l, h, ev, H = {}, td = devToday(m)) {
@@ -3517,15 +3595,9 @@ function evModel(m, t, l, h, ev, H = {}, td = devToday(m)) {
     const v = m.st(`zone_${n}_label`);
     return v && !BAD.includes(v) ? v : t('x_zone_n', { n });
   };
-  const zoneOf = (nm) => {
-    const g = nm.match(/^(?:Zone|Zona) (\d)$/);
-    if (g) return +g[1];
-    const x = m.zones.find((n) => m.st(`zone_${n}_label`) === nm);
-    return x || 0;
-  };
   const key = (at) => {
     const d = devToday(m, at);
-    return d.dn * 1440 + d.m;
+    return d.dn * MIN_PER_DAY + d.m;
   };
   const out = [],
     open = {};
@@ -3533,13 +3605,13 @@ function evModel(m, t, l, h, ev, H = {}, td = devToday(m)) {
     g;
   ev.forEach((x) => {
     const k = key(x.at);
-    if ((g = x.s.match(/^(.+) avviata per (\d+) min$/)) && zoneOf(g[1])) {
+    if ((g = x.s.match(EV_RUN))) {
       set = null;
-      open[zoneOf(g[1])] = { z: zoneOf(g[1]), a: k };
+      open[+g[1]] = { z: +g[1], a: k };
       return;
     }
-    if ((g = x.s.match(/^(.+) terminata$/)) && zoneOf(g[1])) {
-      const z = zoneOf(g[1]),
+    if ((g = x.s.match(EV_END))) {
+      const z = +g[1],
         o = open[z];
       delete open[z];
       set = null;
@@ -3565,7 +3637,7 @@ function evModel(m, t, l, h, ev, H = {}, td = devToday(m)) {
   const used = new Set(),
     hrow = [];
   Object.entries(H).forEach(([dn, rs]) =>
-    (rs || []).forEach((x, i) => hrow.push({ id: `${dn}/${i}`, k: +dn * 1440 + x[0], x })),
+    (rs || []).forEach((x, i) => hrow.push({ id: `${dn}/${i}`, k: +dn * MIN_PER_DAY + x[0], x })),
   );
   const near = (u, v) => u != null && Math.abs(u - v) <= 2;
   out.forEach((e) => {
@@ -3575,7 +3647,7 @@ function evModel(m, t, l, h, ev, H = {}, td = devToday(m)) {
         !used.has(q.id) &&
         q.x[2] === e.z &&
         !hsk(q.x[4]) &&
-        (near(e.a, q.k) || (e.a == null && near(e.b, q.k + Math.round(q.x[1] / 60)))),
+        (near(e.a, q.k) || (e.a == null && near(e.b, q.k + Math.round(q.x[1] / S_PER_MIN)))),
     );
     if (r) {
       used.add(r.id);
@@ -3583,15 +3655,15 @@ function evModel(m, t, l, h, ev, H = {}, td = devToday(m)) {
       if (e.a == null) e.a = r.k;
     }
   });
-  const now = td.dn * 1440 + td.m;
+  const now = td.dn * MIN_PER_DAY + td.m;
   hrow.forEach((q) => {
     if (!used.has(q.id) && q.k >= now - 2880 && q.k <= now)
-      out.push({ z: q.x[2], a: q.k, b: q.x[4] ? q.k + Math.round(q.x[1] / 60) : null, h: q.x });
+      out.push({ z: q.x[2], a: q.k, b: q.x[4] ? q.k + Math.round(q.x[1] / S_PER_MIN) : null, h: q.x });
   });
   const src = (x) => (x[3] >= 1 && x[3] <= 3 ? `S${x[3]}` : x[3] === 4 ? t('h_web') : 'HA');
   const res = out.map((e) => {
     const k = e.a != null ? e.a : e.b,
-      dn = Math.floor(k / 1440);
+      dn = Math.floor(k / MIN_PER_DAY);
     if (e.zs) {
       const ss = [...e.ss].sort().join(', ');
       return {
@@ -3605,7 +3677,7 @@ function evModel(m, t, l, h, ev, H = {}, td = devToday(m)) {
     const x = e.h,
       o = x && x[4] > 1 ? t(HOUT[x[4]] || `h_o${x[4]}`) : '';
     if (x && hsk(x[4])) return { k, dn, tm: hm(e.a), txt: [zl(e.z), src(x), o].join(' · ') };
-    const mins = x && x[4] ? Math.round(x[1] / 60) : e.a != null && e.b != null ? e.b - e.a : null;
+    const mins = x && x[4] ? Math.round(x[1] / S_PER_MIN) : e.a != null && e.b != null ? e.b - e.a : null;
     const tm = `${e.a != null ? hm(e.a) : '…'}–${e.b != null ? hm(e.b) : ''}`;
     return {
       k,
@@ -3882,51 +3954,14 @@ function eVal(c, k, v, kind) {
   const mm = /mm$/.test(k) ? x : x * 25.4;
   return /^r(ainrate|rain)/.test(k) ? `${uf(c, 'r', mm)}/h` : uf(c, 'r', mm);
 }
-// Values the gateway does not send, computed as aioecowitt / meteocalc do: [label key, value, kind].
-function eDer(f) {
-  const n = (k) => (f[k] == null || f[k] === '' || isNaN(+f[k]) ? null : +f[k]),
-    H = n('humidity'),
-    o = [];
-  let T = n('tempf'),
-    V = n('windspeedmph');
-  if (T == null && n('tempc') != null) T = n('tempc') * 1.8 + 32;
-  if (V == null && n('windspeedkmh') != null) V = n('windspeedkmh') / 1.60934;
-  if (T != null && H >= 1 && H <= 100) {
-    const c = Math.round(((T - 32) / 1.8) * 10) / 10,
-      k = c > 0 ? [17.368, 238.88] : [17.966, 247.15],
-      a = Math.log(H / 100) + (k[0] * c) / (k[1] + c);
-    o.push([K('es_dp'), (k[1] * a) / (k[0] - a), 't']);
-  }
-  // NWS wind chill: defined only at or below 50 °F with wind above 3 mph
-  const wc =
-    T != null && V != null && T <= 50 && V > 3
-      ? 35.74 + 0.6215 * T - 35.75 * V ** 0.16 + 0.4275 * T * V ** 0.16
-      : null;
-  if (T != null && H != null && V != null) {
-    let fl = T;
-    if (wc != null) fl = wc;
-    else if (T >= 80) {
-      // Steadman, then Rothfusz from 80 °F
-      fl = 0.5 * (T + 61 + (T - 68) * 1.2 + H * 0.094);
-      if (fl >= 80)
-        fl =
-          -42.379 +
-          2.04901523 * T +
-          10.14333127 * H -
-          0.22475541 * T * H -
-          6.83783e-3 * T * T -
-          5.481717e-2 * H * H +
-          1.22874e-3 * T * T * H +
-          8.5282e-4 * T * H * H -
-          1.99e-6 * T * T * H * H;
-    }
-    o.push([K('es_tf'), (fl - 32) / 1.8, 't']);
-  }
-  if (wc != null) o.push([K('es_wc'), (wc - 32) / 1.8, 't']);
-  // Lux: the gateway reports W/m² = lx / 126.7, so this restores the native reading
-  if (n('solarradiation') != null) o.push([K('es_lux'), n('solarradiation') * 126.7, 'lx']);
-  return o;
-}
+// Values the gateway does not send: the firmware computes them (get ecoraw d, it7::eco_derive, as aioecowitt /
+// meteocalc); here only their labels and units: [d member, label key, kind].
+const ED_K = [
+  ['dp', K('es_dp'), 't'],
+  ['tf', K('es_tf'), 't'],
+  ['wc', K('es_wc'), 't'],
+  ['lux', K('es_lux'), 'lx'],
+];
 // Ecowitt fields the Sensors card already shows as entities: [pattern, entity key ($1 = channel)].
 const EDUP = [
   [/^temp[fc]$/, 'weather_temperature'],
@@ -3953,7 +3988,7 @@ const EDUP = [
 ];
 // Groups [[label, value], ...] of an ecoraw field map; psl = sea-level pressure text from the device (or null);
 // dup(entity key) true = that entity has a value, so the first field it comes from is left out (only the extras stay).
-function ecoGroups(c, f, psl, dup) {
+function ecoGroups(c, f, psl, dup, d) {
   const t = c.t,
     g = EG.map(() => []),
     seen = {},
@@ -3989,9 +4024,9 @@ function ecoGroups(c, f, psl, dup) {
     const ps = r[3] === 'psl' && psl;
     g[r[1]].push([ps ? t('m_psl') : lbl, ps ? psl : eVal(c, k, f[k], r[3])]);
   }
-  for (const [k, v, u] of eDer(f))
-    if (!seen[`${k}|||`])
-      g[0].push([`${t(k)} · ${t('es_calc')}`, u === 'lx' ? eVal(c, k, v, 'lx') : uf(c, 't', v)]);
+  for (const [j, k, u] of ED_K)
+    if (d && d[j] != null && !seen[`${k}|||`])
+      g[0].push([`${t(k)} · ${t('es_calc')}`, u === 'lx' ? eVal(c, k, d[j], 'lx') : uf(c, 't', d[j])]);
   return g
     .map((x, i) => ({ head: t(EG[i]), note: i === 8 ? t('es_in_h') : '', rows: x }))
     .filter((x) => x.rows.length);
@@ -4034,7 +4069,7 @@ class IrryEcoCard extends IrryGetCard {
           j.age != null
             ? `${fmtTime(new Date(Date.now() - j.age * 1000).toISOString(), c)} (${ago(j.age, t)})`
             : '';
-        const gs = ecoGroups(c, j.f, psl, dup);
+        const gs = ecoGroups(c, j.f, psl, dup, j.d);
         b =
           (gs.length ? '' : `<div class="note">${esc(t('x_eco_none'))}</div>`) +
           gs

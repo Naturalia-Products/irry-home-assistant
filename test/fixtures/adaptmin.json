@@ -1,0 +1,6 @@
+{"about": "Adapted minutes of a programmed duration (C4, spec weather §27.5): programmed x zone factor % rounded half away from zero, at least 1 min; unchanged with no factor (f null: not adapted or no valid weather day) or no duration. it7::met_dur (src/metirr.h) and adaptMin of ha/src/irry-the-seven.js. in = [minutes, factor %]. Run by ha/test/test.cjs; the firmware side needs a pure form of met_dur (today it reads the zone records).",
+ "cases": [
+  {"in": [5, 5], "out": 1}, {"in": [10, 50], "out": 5}, {"in": [7, 50], "out": 4}, {"in": [9, 50], "out": 5},
+  {"in": [3, 15], "out": 1}, {"in": [20, 150], "out": 30}, {"in": [180, 100], "out": 180}, {"in": [1, 49], "out": 1},
+  {"in": [0, 50], "out": 0}, {"in": [12, null], "out": 12}, {"in": [1, 0], "out": 1}
+ ]}

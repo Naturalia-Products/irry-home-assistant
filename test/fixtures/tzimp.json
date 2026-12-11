@@ -1,0 +1,14 @@
+{"about": "Units from the time zone (status uni while the setting is automatic): it7::tz_imperial of src/statuscore.h and IMPZ of ha/src/irry-the-seven.js (the strategy's copy, it has no entity with the resolved system). out 1 imperial, 0 metric. Run by tests/host/test_plan_cases.cpp and ha/test/test.cjs.",
+ "cases": [
+  {"in": "America/New_York", "out": 1}, {"in": "America/Chicago", "out": 1}, {"in": "America/Denver", "out": 1},
+  {"in": "America/Los_Angeles", "out": 1}, {"in": "America/Phoenix", "out": 1}, {"in": "America/Anchorage", "out": 1},
+  {"in": "America/Adak", "out": 1}, {"in": "America/Boise", "out": 1}, {"in": "America/Detroit", "out": 1},
+  {"in": "America/Menominee", "out": 1}, {"in": "America/Indiana/Indianapolis", "out": 1},
+  {"in": "America/Kentucky/Louisville", "out": 1}, {"in": "America/North_Dakota/Center", "out": 1},
+  {"in": "Pacific/Honolulu", "out": 1}, {"in": "US/Eastern", "out": 1}, {"in": "Africa/Monrovia", "out": 1},
+  {"in": "Asia/Yangon", "out": 1}, {"in": "Asia/Rangoon", "out": 1},
+  {"in": "America/Indianapolis", "out": 0}, {"in": "America/Toronto", "out": 0}, {"in": "America/Mexico_City", "out": 0},
+  {"in": "America/Puerto_Rico", "out": 0}, {"in": "Pacific/Guam", "out": 0}, {"in": "Europe/London", "out": 0},
+  {"in": "Europe/Rome", "out": 0}, {"in": "Asia/Kolkata", "out": 0}, {"in": "UTC", "out": 0}, {"in": "Etc/GMT+5", "out": 0},
+  {"in": "", "out": 0}
+ ]}

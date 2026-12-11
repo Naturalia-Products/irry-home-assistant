@@ -11,13 +11,14 @@
   "cal",
   "find",
   "meth",
-  "wxpub"
+  "wxpub",
+  "solo"
  ],
  "codes": {
   "zone": {
    "ota_pv": {
     "key": "e_ota_pv",
-    "en": "New firmware being validated: valves cannot be opened yet"
+    "en": "Firmware update running or being verified: valves cannot be opened yet"
    },
    "open_limit": {
     "key": "e_open_limit",
@@ -69,7 +70,7 @@
    },
    "ota_busy": {
     "key": "e_ota_busy",
-    "en": "Update refused: valves open, an update running or firmware being verified"
+    "en": "Not possible now: an update is running or the new firmware is still being verified"
    },
    "fw_mem": {
     "key": "e_fw_mem",
@@ -87,7 +88,11 @@
    },
    "ota_busy": {
     "key": "e_ota_busy",
-    "en": "Update refused: valves open, an update running or firmware being verified"
+    "en": "Not possible now: an update is running or the new firmware is still being verified"
+   },
+   "fw_off": {
+    "key": "e_fw_off",
+    "en": "Internet update is off"
    },
    "fw_none": {
     "key": "e_fw_none",
@@ -135,6 +140,12 @@
    "nosrc": {
     "key": "wxp_nosrc",
     "en": "No weather source is set: the public page is not shown yet."
+   }
+  },
+  "solo": {
+   "rtc": {
+    "key": "e_rtc",
+    "en": "RTC clock not detected: No network unavailable"
    }
   }
  }
