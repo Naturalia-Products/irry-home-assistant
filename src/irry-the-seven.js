@@ -1,4 +1,4 @@
-// Irry The Seven: Home Assistant dashboard and view strategies, and the cards they use.
+// Irry Products: Home Assistant dashboard and view strategies, and the cards they use.
 // One file, no dependencies. Finds the Irry device by manufacturer and its entities by their
 // fixed English names (fallback: the entity_id suffix), so area or device renames do not break it.
 //   Dashboard:  strategy: { type: custom:irry-the-seven }
@@ -13,7 +13,7 @@
 // Units: the device "Units" select (Auto = from the time zone), as in the device UI; HA sensor values
 // are converted from whatever unit HA shows them in. Graphs keep the HA unit.
 
-const IRRY_VERSION = '0.8.1';
+const IRRY_VERSION = '0.8.2';
 const I18N = /*I18N*/ {}; /*END*/
 
 // Minutes of the civil day (24 h of 60 min, a definition: the firmware's IT7 timeval.h MIN_PER_DAY): slot times and
@@ -257,10 +257,11 @@ function mkModel(hass, want, l) {
     return s ? s.state : undefined;
   };
   // R8 Mode (family A): zone 7 and Aux share the output; the entities of the mode not chosen exist but are inert,
-  // so they are left out everywhere, as the device UI does. No R8 Mode entity, or no valid state: show both.
+  // so they are left out everywhere, as the device UI does. No R8 Mode entity, or no valid state: show both. A device
+  // without the Aux output (Irry Weather publishes no Aux entity) has no Aux anywhere.
   const r8 = st('r8_mode'),
     z7 = r8 !== 'Aux',
-    aux = r8 !== 'Zone 7';
+    aux = !!E('aux') && r8 !== 'Zone 7';
   const zones = [];
   for (let n = 1; n <= 8; n++) if (E(`zone_${n}_manual`) && (n !== 7 || z7)) zones.push(n);
   const zt = tr(l || lang(hass));

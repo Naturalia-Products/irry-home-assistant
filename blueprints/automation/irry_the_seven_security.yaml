@@ -1,5 +1,5 @@
 blueprint:
-  name: Irry The Seven - login lockout notification
+  name: Irry Products - login lockout notification
   description: >-
     Shows a persistent notification while the device blocks one or more addresses after repeated wrong
     passwords (firmware 3.0 or later), with the device name, each blocked address and until when, and the

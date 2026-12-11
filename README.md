@@ -1,4 +1,4 @@
-# Irry The Seven for Home Assistant
+# Irry Products for Home Assistant
 
 A ready-made dashboard for the Irry The Seven irrigation controller, plus two cards:
 
@@ -19,7 +19,7 @@ Spanish, Portuguese).
 
 ## Install
 
-With HACS: add this repository as a custom repository of type *Dashboard*, install **Irry The Seven**, reload
+With HACS: add this repository as a custom repository of type *Dashboard*, install **Irry Products**, reload
 the browser.
 
 By hand: copy `dist/irry-the-seven.js` to `/config/www/`, then in *Settings → Dashboards → ⋮ → Resources* add

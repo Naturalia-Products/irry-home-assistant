@@ -3297,6 +3297,8 @@ function refs(o, out = []) {
       'ITW: no section holding only its heading',
     );
     ok(!jw.includes('irry_a_') && !jw.includes('it7ws_'), 'ITW: nothing of another device');
+    // ITW has no Aux output: no Aux tab in Settings, no Aux tile in Status.
+    ok(!mw.aux && !jw.includes('"id":"aux"') && !jw.includes('"ctl":"aux"'), 'ITW: no Aux tab or tile');
     ok(
       (await DS.generate({ device: 'devA' }, hw)).views.map((v) => v.path).join() ===
         'status,irrigation,day,weather,settings',
